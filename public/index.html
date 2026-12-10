@@ -6,10 +6,11 @@
 <title>Projetos para 2027</title>
 <meta name="theme-color" content="#1b2129">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231b2129'/><rect x='6' y='7' width='4' height='18' rx='2' fill='%234fb89b'/><rect x='12' y='7' width='4' height='12' rx='2' fill='%23f0b43c'/><rect x='18' y='7' width='4' height='15' rx='2' fill='%237d9fe0'/><rect x='24' y='7' width='3' height='8' rx='1.5' fill='%23ef5b5b'/></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+  @font-face { font-family: "Manrope"; src: url("/fonts/manrope.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+  @font-face { font-family: "Fraunces"; src: url("/fonts/fraunces.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
   :root {
     --fundo: #1b2129;
     --sup: #222a34;
@@ -36,6 +37,7 @@
     --adiado: #e9d8a6;
 
     --serifa: "Fraunces", Georgia, "Times New Roman", serif;
+    --numeros: "Manrope", "Segoe UI", system-ui, sans-serif;
     --corpo: "Manrope", "Segoe UI", system-ui, -apple-system, sans-serif;
   }
   * { box-sizing: border-box; }
@@ -64,8 +66,8 @@
   .topo { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; padding-bottom: 26px; border-bottom: 1px solid var(--linha); }
   .marca .pre { font-family: var(--serifa); font-size: 22px; font-weight: 500; color: var(--suave); display: block; margin-bottom: -6px; }
   .marca h1 {
-    font-family: var(--serifa); font-weight: 700; font-size: clamp(72px, 11vw, 128px);
-    line-height: .9; letter-spacing: -.04em; margin: 0; font-variation-settings: "opsz" 144;
+    font-family: var(--numeros); font-weight: 800; font-size: clamp(76px, 11.5vw, 136px);
+    line-height: .88; letter-spacing: -.055em; margin: 0 0 0 -.04em; font-variant-numeric: lining-nums tabular-nums;
     display: flex; overflow: hidden; padding-bottom: .04em;
   }
   .digito { display: inline-block; animation: subir .9s var(--suave-curva) both; animation-delay: calc(var(--i) * 70ms + 80ms); }
@@ -197,10 +199,11 @@
   .anterior, .quadro, .formulario { box-shadow: 0 1px 0 rgba(255, 255, 255, .03) inset, 0 12px 32px rgba(0, 0, 0, .18); }
   .anterior { display: grid; grid-template-columns: auto 1fr; gap: 10px 36px; align-items: center; background: var(--sup); border: 1px solid var(--linha); border-radius: 14px; padding: 18px 22px; margin-bottom: 26px; }
   .anterior h2 { font-family: var(--serifa); font-size: 24px; font-weight: 600; margin: 0; line-height: 1.1; }
+  .ano-n { font-family: var(--numeros); font-weight: 800; letter-spacing: -.03em; }
   .anterior .total { color: var(--suave); font-size: 13px; margin-top: 4px; }
   .anterior .numeros { display: flex; gap: 10px 32px; flex-wrap: wrap; }
   .anterior .num { display: flex; align-items: baseline; gap: 8px; }
-  .anterior .num b { font-family: var(--serifa); font-size: 34px; font-weight: 600; line-height: 1; font-variant-numeric: lining-nums tabular-nums; }
+  .anterior .num b { font-family: var(--numeros); font-size: 36px; font-weight: 800; line-height: 1; letter-spacing: -.04em; font-variant-numeric: lining-nums tabular-nums; }
   .anterior .num span { color: var(--suave); font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
   .anterior .barra { grid-column: 1 / -1; height: 10px; }
   .b-cancelada { background: var(--cancelada); }
@@ -227,7 +230,7 @@
   .quadro { display: grid; grid-template-columns: 168px repeat(4, minmax(0, 1fr)); border: 1px solid var(--linha); border-radius: 14px; overflow: hidden; background: var(--sup); }
   .cab { padding: 14px 14px 12px; border-bottom: 1px solid var(--linha); border-left: 1px solid var(--linha); }
   .cab:first-child { border-left: 0; }
-  .cab .t { font-family: var(--serifa); font-size: 26px; font-weight: 600; line-height: 1; }
+  .cab .t { font-family: var(--numeros); font-size: 26px; font-weight: 800; line-height: 1; letter-spacing: -.03em; }
   .cab .meses { color: var(--apagado); font-size: 12px; margin-top: 4px; }
   .raia { padding: 16px 14px; border-left: 4px solid var(--funcao); background: var(--sup); }
   .raia.pessoal { border-left-color: var(--pessoal); }
@@ -780,7 +783,7 @@
     el.hidden = !total;
     if (!total) return;
     el.innerHTML = `
-      <div><h2>Status ${ano - 1}</h2><div class="total">${total} ${total === 1 ? "projeto" : "projetos"} no ano</div></div>
+      <div><h2>Status <span class="ano-n">${ano - 1}</span></h2><div class="total">${total} ${total === 1 ? "projeto" : "projetos"} no ano</div></div>
       <div class="numeros">${CAMPOS_ANTERIOR.map((k) => `<div class="num ${k}"><b data-contar="${k}">${a[k] || 0}</b><span>${rot[k][(a[k] || 0) === 1 ? 0 : 1]}</span></div>`).join("")}</div>
       <div class="barra" role="img" aria-label="${CAMPOS_ANTERIOR.map((k) => (a[k] || 0) + " " + rot[k][1].toLowerCase()).join(", ")}">
         ${CAMPOS_ANTERIOR.map((k) => `<span class="b-${k}" data-barra="a-${k}" style="width:${(a[k] || 0) / total * 100}%"></span>`).join("")}

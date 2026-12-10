@@ -202,7 +202,35 @@
   .ano-n { font-family: var(--numeros); font-weight: 800; letter-spacing: -.03em; }
   .anterior .total { color: var(--suave); font-size: 13px; margin-top: 4px; }
   .anterior .numeros { display: flex; gap: 10px 32px; flex-wrap: wrap; }
-  .anterior .num { display: flex; align-items: baseline; gap: 8px; }
+  .anterior .num { display: flex; align-items: baseline; gap: 8px; background: none; border: 0; padding: 4px 8px; margin: -4px -8px; border-radius: 8px; text-align: left; }
+  .anterior .num:hover { background: var(--sup-2); }
+  .anterior .num:hover span { color: var(--texto); }
+  .ver-metas { margin-top: 8px; background: none; border: 0; padding: 0; color: var(--suave); font-size: 13px; font-weight: 600; text-decoration: underline; text-decoration-color: var(--linha-forte); text-underline-offset: 3px; }
+  .ver-metas:hover { color: var(--texto); text-decoration-color: var(--texto); }
+  .selo.cancelada { color: var(--cancelada); background: rgba(215, 123, 123, .14); }
+  .selo.adiado { color: var(--adiado); background: rgba(233, 216, 166, .12); }
+  .modal.largo { width: min(960px, 100%); }
+  .filtro-metas { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+  .filtro-metas .qtd { color: var(--apagado); font-weight: 700; margin-left: 2px; }
+  .filtro-metas .ativo .qtd { color: var(--suave); }
+  .tabela-metas { border: 1px solid var(--linha); border-radius: 10px; overflow: hidden; }
+  .tm-cab, .tm-linha { display: grid; grid-template-columns: minmax(0, 1fr) 120px 160px 118px; gap: 14px; align-items: center; padding: 10px 14px; }
+  .tm-cab { background: var(--sup-2); color: var(--suave); font-size: 12px; font-weight: 700; }
+  .tm-linha { border-top: 1px solid var(--linha); font-size: 13.5px; transition: background-color .15s; }
+  .tm-linha:hover { background: var(--sup-2); }
+  .tm-meta { line-height: 1.4; overflow-wrap: anywhere; }
+  .tm-linha.cancelada .tm-meta { color: var(--suave); text-decoration: line-through; text-decoration-color: var(--apagado); }
+  .tm-linha .quem { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; color: var(--suave); }
+  .tm-linha .selo { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 700; border-radius: 999px; padding: 2px 9px 2px 7px; white-space: nowrap; }
+  .tm-linha .selo svg { width: 12px; height: 12px; }
+  .tm-prazo { color: var(--suave); font-size: 13px; font-variant-numeric: tabular-nums; }
+  .tm-vazio { padding: 24px; text-align: center; color: var(--suave); border-top: 1px solid var(--linha); }
+  @media (max-width: 720px) {
+    .tm-cab { display: none; }
+    .tm-linha { grid-template-columns: auto auto 1fr; gap: 8px 10px; }
+    .tm-meta { grid-column: 1 / -1; }
+    .tm-prazo { text-align: right; }
+  }
   .anterior .num b { font-family: var(--numeros); font-size: 36px; font-weight: 800; line-height: 1; letter-spacing: -.04em; font-variant-numeric: lining-nums tabular-nums; }
   .anterior .num span { color: var(--suave); font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
   .anterior .barra { grid-column: 1 / -1; height: 10px; }
@@ -410,7 +438,7 @@
         <div class="lista" id="lista"></div>
 
         <details class="config" id="config">
-          <summary>Configurar equipe, ano, responsáveis e status do ano anterior</summary>
+          <summary>Configurar equipe, ano e responsáveis</summary>
           <div class="corpo">
             <div class="duas">
               <div class="campo">
@@ -428,15 +456,6 @@
               <div class="linha">
                 <input type="text" id="c-nova" maxlength="60" placeholder="Nome da pessoa">
                 <button type="button" class="btn sec" id="c-add">Adicionar</button>
-              </div>
-            </div>
-            <div class="campo">
-              <span class="rot" id="c-anterior-titulo">Status 2026</span>
-              <div class="anterior-campos">
-                <div><label for="a-concluido" class="msg">Concluídos</label><input type="number" min="0" id="a-concluido"></div>
-                <div><label for="a-cancelada" class="msg">Cancelados</label><input type="number" min="0" id="a-cancelada"></div>
-                <div><label for="a-andamento" class="msg">Em andamento</label><input type="number" min="0" id="a-andamento"></div>
-                <div><label for="a-adiado" class="msg" id="a-adiado-rot">Para 2027</label><input type="number" min="0" id="a-adiado"></div>
               </div>
             </div>
             <div class="acoes">
@@ -737,10 +756,6 @@
     if (!$("#config").open || estado.pessoasRascunho === null) {
       $("#c-equipe").value = estado.config.equipe;
       $("#c-ano").value = estado.config.ano;
-      const ant = estado.config.anterior || {};
-      for (const k of ["concluido", "cancelada", "andamento", "adiado"]) $("#a-" + k).value = ant[k] ?? 0;
-      $("#c-anterior-titulo").textContent = "Status " + (estado.config.ano - 1);
-      $("#a-adiado-rot").textContent = "Para " + estado.config.ano;
       estado.pessoasRascunho = [...estado.config.pessoas];
     }
     renderPessoas();
@@ -774,22 +789,70 @@
 
   // ---------- Quadro ----------
   const CAMPOS_ANTERIOR = ["concluido", "cancelada", "andamento", "adiado"];
-  function renderAnterior() {
-    const a = estado.config.anterior || {};
+  const rotAnterior = (k, n) => {
     const ano = estado.config.ano;
-    const rot = { concluido: ["Concluído", "Concluídos"], cancelada: ["Cancelado", "Cancelados"], andamento: ["Em andamento", "Em andamento"], adiado: [`Passou para ${ano}`, `Passaram para ${ano}`] };
-    const total = CAMPOS_ANTERIOR.reduce((s, k) => s + (a[k] || 0), 0);
+    return { concluido: ["Concluído", "Concluídos"], cancelada: ["Cancelado", "Cancelados"], andamento: ["Em andamento", "Em andamento"], adiado: [`Passou para ${ano}`, `Passaram para ${ano}`] }[k][n === 1 ? 0 : 1];
+  };
+  const ICONE_ANT = {
+    cancelada: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg>',
+    adiado: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5"/></svg>',
+  };
+  const metasAnteriores = () => ((estado.config.anterior || {}).metas || []);
+  function contagemAnterior() {
+    const c = { concluido: 0, cancelada: 0, andamento: 0, adiado: 0 };
+    for (const m of metasAnteriores()) if (m.status in c) c[m.status]++;
+    return c;
+  }
+
+  function renderAnterior() {
+    const a = contagemAnterior();
+    const ano = estado.config.ano;
+    const total = CAMPOS_ANTERIOR.reduce((s, k) => s + a[k], 0);
     const el = $("#anterior");
     el.hidden = !total;
     if (!total) return;
     el.innerHTML = `
-      <div><h2>Status <span class="ano-n">${ano - 1}</span></h2><div class="total">${total} ${total === 1 ? "projeto" : "projetos"} no ano</div></div>
-      <div class="numeros">${CAMPOS_ANTERIOR.map((k) => `<div class="num ${k}"><b data-contar="${k}">${a[k] || 0}</b><span>${rot[k][(a[k] || 0) === 1 ? 0 : 1]}</span></div>`).join("")}</div>
-      <div class="barra" role="img" aria-label="${CAMPOS_ANTERIOR.map((k) => (a[k] || 0) + " " + rot[k][1].toLowerCase()).join(", ")}">
-        ${CAMPOS_ANTERIOR.map((k) => `<span class="b-${k}" data-barra="a-${k}" style="width:${(a[k] || 0) / total * 100}%"></span>`).join("")}
+      <div><h2>Status <span class="ano-n">${ano - 1}</span></h2><button class="ver-metas" data-metas="todos">Ver as ${total} metas</button></div>
+      <div class="numeros">${CAMPOS_ANTERIOR.map((k) => `<button class="num ${k}" data-metas="${k}" title="Ver metas: ${rotAnterior(k, 2).toLowerCase()}"><b data-contar="${k}">${a[k]}</b><span>${rotAnterior(k, a[k])}</span></button>`).join("")}</div>
+      <div class="barra" role="img" aria-label="${CAMPOS_ANTERIOR.map((k) => a[k] + " " + rotAnterior(k, 2).toLowerCase()).join(", ")}">
+        ${CAMPOS_ANTERIOR.map((k) => `<span class="b-${k}" data-barra="a-${k}" style="width:${a[k] / total * 100}%"></span>`).join("")}
       </div>`;
     animarBarras(el);
     contar(el);
+  }
+
+  const seloAnterior = (k) => `<span class="selo ${k}">${ICONES[k] || ICONE_ANT[k]}${rotAnterior(k, 1)}</span>`;
+
+  function abrirMetas(filtro) {
+    estado.detalhe = null;
+    estado.metas = filtro;
+    const todas = metasAnteriores();
+    const c = contagemAnterior();
+    const lista = filtro === "todos" ? todas : todas.filter((m) => m.status === filtro);
+    const m = $("#modal");
+    const jaAberto = $("#fundo-modal").classList.contains("aberto");
+    m.className = "modal largo";
+    m.style.borderTopColor = "var(--claro)";
+    m.innerHTML = `
+      <h2 id="modal-titulo">${esc((estado.config.anterior || {}).titulo || "Metas " + (estado.config.ano - 1))}</h2>
+      <div class="filtro-metas">
+        <button class="pilula so-texto${filtro === "todos" ? " ativo" : ""}" data-metas="todos">Todas <span class="qtd">${todas.length}</span></button>
+        ${CAMPOS_ANTERIOR.map((k) => `<button class="pilula so-texto${filtro === k ? " ativo" : ""}" data-metas="${k}"><span class="ponto" style="background:var(--${k})"></span>${rotAnterior(k, 2)} <span class="qtd">${c[k]}</span></button>`).join("")}
+      </div>
+      <div class="tabela-metas" role="table">
+        <div class="tm-cab" role="row"><span role="columnheader">Meta</span><span role="columnheader">Responsável</span><span role="columnheader">Status</span><span role="columnheader">Prazo</span></div>
+        ${lista.map((x) => `<div class="tm-linha ${x.status}" role="row">
+            <span class="tm-meta" role="cell">${esc(x.meta)}</span>
+            <span role="cell"><span class="quem">${avatar(x.responsavel)}${esc(x.responsavel)}</span></span>
+            <span role="cell">${seloAnterior(x.status)}</span>
+            <span class="tm-prazo" role="cell">${esc(x.prazo)}</span>
+          </div>`).join("") || '<div class="tm-vazio">Nenhuma meta com esse status.</div>'}
+      </div>
+      <div class="acoes"><button class="btn" data-fechar>Fechar</button></div>`;
+    $("#fundo-modal").classList.add("aberto");
+    if (!jaAberto) m.querySelector("[data-fechar]").focus();
+    if (!semMovimento.matches) m.querySelectorAll(".tm-linha").forEach((l, i) =>
+      l.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 320, easing: CURVA, delay: Math.min(i, 14) * 22, fill: "backwards" }));
   }
 
   function renderQuadro() {
@@ -825,7 +888,9 @@
     if (!p) { fecharDetalhe(); return; }
     const jaAberto = estado.detalhe === id && $("#fundo-modal").classList.contains("aberto");
     estado.detalhe = id;
+    estado.metas = null;
     const m = $("#modal");
+    m.className = "modal";
     m.style.borderTopColor = `var(--${p.prioridade})`;
     m.innerHTML = `
       <h2 id="modal-titulo">${esc(p.nome)}</h2>
@@ -848,6 +913,7 @@
   function fecharDetalhe() {
     const id = estado.detalhe;
     estado.detalhe = null;
+    estado.metas = null;
     $("#fundo-modal").classList.remove("aberto");
     const card = id && document.querySelector(`.card[data-id="${id}"]`);
     if (card) card.focus({ preventScroll: true });
@@ -931,6 +997,7 @@
     if (d.filtro) { estado.filtro = d.filtro; guardar.set("projetos-filtro", d.filtro); render(); return; }
     if (d.ver) { if (!acabouDeArrastar) abrirDetalhe(d.ver); return; }
     if ("fechar" in d) { fecharDetalhe(); return; }
+    if (d.metas) { abrirMetas(d.metas); return; }
     if (d.status) {
       const p = estado.projetos.find((x) => x.id === d.id);
       if (!p) return;
@@ -960,7 +1027,7 @@
   });
 
   document.addEventListener("keydown", (ev) => {
-    if (ev.key === "Escape") { if (arr) soltar(true); else if (estado.detalhe) fecharDetalhe(); }
+    if (ev.key === "Escape") { if (arr) soltar(true); else if (estado.detalhe || estado.metas) fecharDetalhe(); }
   });
 
   $("#form").addEventListener("submit", async (ev) => {
@@ -1006,10 +1073,7 @@
   $("#config").addEventListener("toggle", () => { if ($("#config").open) { estado.pessoasRascunho = null; renderGerenciar(); } });
   $("#c-salvar").addEventListener("click", async () => {
     try {
-      await api("/api/config", { method: "PUT", body: JSON.stringify({
-        equipe: $("#c-equipe").value, ano: $("#c-ano").value, pessoas: estado.pessoasRascunho,
-        anterior: Object.fromEntries(["concluido", "cancelada", "andamento", "adiado"].map((k) => [k, +$("#a-" + k).value || 0])),
-      }) });
+      await api("/api/config", { method: "PUT", body: JSON.stringify({ equipe: $("#c-equipe").value, ano: $("#c-ano").value, pessoas: estado.pessoasRascunho }) });
       $("#msg-config").textContent = ""; avisar("Configuração salva");
       estado.pessoasRascunho = null;
       await carregar();

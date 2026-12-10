@@ -1,11 +1,146 @@
 import { DurableObject } from "cloudflare:workers";
 
+const METAS_ANTERIOR = [
+  {
+    "meta": "Organizar as Olimpíadas Kaizen visando maior engajamento",
+    "responsavel": "Edinei",
+    "status": "concluido",
+    "prazo": "Até Abr/2026"
+  },
+  {
+    "meta": "Implantar limitador de apontamento visando padronização dos registros D",
+    "responsavel": "Edinei",
+    "status": "concluido",
+    "prazo": "Até Abr/2026"
+  },
+  {
+    "meta": "Reduzir a produção sem ordem visando controle de produção",
+    "responsavel": "WSFM",
+    "status": "concluido",
+    "prazo": "Até Dez/2026"
+  },
+  {
+    "meta": "Incluir via JOB relatórios de carga máquina nos coletores das Seções A, B, C e D",
+    "responsavel": "Kevin",
+    "status": "cancelada",
+    "prazo": "Até Dez/2026"
+  },
+  {
+    "meta": "Reduzir os apontamentos de parada não justificada visando maior confiabilidade dos dados",
+    "responsavel": "WSFM",
+    "status": "concluido",
+    "prazo": "Até Dez/2026"
+  },
+  {
+    "meta": "Reduzir a necessidade de correções manuais nos apontamentos",
+    "responsavel": "WSFM",
+    "status": "concluido",
+    "prazo": "Até Dez/2026"
+  },
+  {
+    "meta": "Incluir apontamento de refugo em todos os coletores",
+    "responsavel": "Edinei",
+    "status": "cancelada",
+    "prazo": "Até Dez/2026"
+  },
+  {
+    "meta": "Verificar e consolidar a implantação da cadeia de ajuda nos coletores",
+    "responsavel": "Edinei",
+    "status": "concluido",
+    "prazo": "Até Dez/2026"
+  },
+  {
+    "meta": "Expandir a nota de manutenção via coletor",
+    "responsavel": "Edinei",
+    "status": "concluido",
+    "prazo": "Até Jul/2026"
+  },
+  {
+    "meta": "Elaborar relatório de tempo médio de falhas no WSFM ou BI",
+    "responsavel": "Kevin",
+    "status": "concluido",
+    "prazo": "Até Jun/2026"
+  },
+  {
+    "meta": "Acompanhamento e validação da telemetria / sim monitor",
+    "responsavel": "Kevin",
+    "status": "cancelada",
+    "prazo": "Até Jun/2026"
+  },
+  {
+    "meta": "Melhorar os apontamentos das máquinas ID visando rastreabilidade correta",
+    "responsavel": "WSFM",
+    "status": "andamento",
+    "prazo": "Até Jun/2026"
+  },
+  {
+    "meta": "Implementar treinamento operacional via TLT visando padronização e redução de erros operacionais",
+    "responsavel": "Edinei",
+    "status": "concluido",
+    "prazo": "Até Jun/2026"
+  },
+  {
+    "meta": "Implementar treinamento da área de apoio via TLT visando alinhamento de processos",
+    "responsavel": "Edinei",
+    "status": "adiado",
+    "prazo": "Até Jun/2026"
+  },
+  {
+    "meta": "Migrar todas as máquinas do ambiente DEV 37 para ambiente produtivo",
+    "responsavel": "Edinei",
+    "status": "concluido",
+    "prazo": "Até Mar/2026"
+  },
+  {
+    "meta": "Melhorar gerenciamento dos planos de ação visando acompanhamento eficaz",
+    "responsavel": "Edinei",
+    "status": "concluido",
+    "prazo": "Até Mar/2026"
+  },
+  {
+    "meta": "Incluir integração CNC em máquinas críticas visando maior controle",
+    "responsavel": "WSFM",
+    "status": "concluido",
+    "prazo": "Até Out/2026"
+  },
+  {
+    "meta": "Melhorar o hardware dos IMS e estabelecer funcionamento básico padronizado",
+    "responsavel": "WSFM",
+    "status": "andamento",
+    "prazo": "Até Out/2026"
+  },
+  {
+    "meta": "Implantar o PAA nos coletores (TESTE)",
+    "responsavel": "Edinei",
+    "status": "concluido",
+    "prazo": "Até Out/2026"
+  },
+  {
+    "meta": "Automatizar o relatório mensal visando redução de esforço manual",
+    "responsavel": "Kevin",
+    "status": "adiado",
+    "prazo": "Até Set/2026"
+  },
+  {
+    "meta": "Realizar visita mensal ao 3º turno visando acompanhamento operacional",
+    "responsavel": "WSFM",
+    "status": "cancelada",
+    "prazo": "Jan–Dez/2026"
+  },
+  {
+    "meta": "Executar compilado Kaizen por rodada visando acompanhamento de resultados",
+    "responsavel": "Edinei",
+    "status": "concluido",
+    "prazo": "Jan–Dez/2026"
+  }
+];
+
 const CONFIG_PADRAO = {
   equipe: "WSFM",
   ano: 2027,
   pessoas: ["Edinei", "Kevin"],
   // Resultado do ano anterior (bloco "Status 2026")
-  anterior: { concluido: 14, cancelada: 4, andamento: 2, adiado: 2 },
+  anterior: { titulo: "Metas WSFM 2026", metas: METAS_ANTERIOR },
 };
 
 const TIPOS = ["funcao", "pessoal"];
@@ -71,7 +206,10 @@ export class ProjetosDB extends DurableObject {
     const r = this.sql.exec("SELECT valor FROM config WHERE chave = 'geral'").toArray();
     if (!r.length) return { ...CONFIG_PADRAO };
     try {
-      return { ...CONFIG_PADRAO, ...JSON.parse(r[0].valor) };
+      const salvo = JSON.parse(r[0].valor);
+      const anterior = { ...CONFIG_PADRAO.anterior, ...(salvo.anterior || {}) };
+      if (!Array.isArray(anterior.metas) || !anterior.metas.length) anterior.metas = METAS_ANTERIOR;
+      return { ...CONFIG_PADRAO, ...salvo, anterior };
     } catch {
       return { ...CONFIG_PADRAO };
     }
@@ -83,12 +221,16 @@ export class ProjetosDB extends DurableObject {
       : CONFIG_PADRAO.pessoas;
     let ano = parseInt(c.ano, 10);
     if (!(ano >= 2000 && ano <= 2100)) ano = CONFIG_PADRAO.ano;
-    const base = c.anterior && typeof c.anterior === "object" ? c.anterior : this.config().anterior;
-    const anterior = {};
-    for (const k of Object.keys(CONFIG_PADRAO.anterior)) {
-      const n = parseInt(base[k], 10);
-      anterior[k] = n >= 0 && n <= 99999 ? n : 0;
-    }
+    const atual = this.config().anterior;
+    const base = c.anterior && typeof c.anterior === "object" ? c.anterior : atual;
+    const STATUS_ANT = ["concluido", "cancelada", "andamento", "adiado"];
+    const metas = (Array.isArray(base.metas) ? base.metas : atual.metas).slice(0, 300).map((m) => ({
+      meta: texto(m.meta, 300),
+      responsavel: texto(m.responsavel, 60),
+      status: STATUS_ANT.includes(m.status) ? m.status : "concluido",
+      prazo: texto(m.prazo, 40),
+    })).filter((m) => m.meta);
+    const anterior = { titulo: texto(base.titulo, 80) || atual.titulo, metas };
     const nova = { equipe: texto(c.equipe, 40) || CONFIG_PADRAO.equipe, ano, pessoas, anterior };
     this.sql.exec(
       "INSERT INTO config (chave, valor) VALUES ('geral', ?) ON CONFLICT(chave) DO UPDATE SET valor = excluded.valor",

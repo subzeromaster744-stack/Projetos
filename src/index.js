@@ -8,6 +8,7 @@ const CONFIG_PADRAO = {
 
 const TIPOS = ["funcao", "pessoal"];
 const PRIORIDADES = ["alta", "media", "baixa"];
+const STATUS = ["", "andamento", "concluido", "espera"];
 
 function texto(v, max) {
   return String(v ?? "").trim().slice(0, max);
@@ -28,6 +29,7 @@ function normalizarProjeto(p) {
     tipo,
     prioridade,
     trimestre,
+    status: STATUS.includes(p.status) ? p.status : "",
   };
 }
 
@@ -50,6 +52,8 @@ export class ProjetosDB extends DurableObject {
       criado INTEGER,
       atualizado INTEGER
     )`);
+    const colunas = this.sql.exec("PRAGMA table_info(projetos)").toArray().map((c) => c.name);
+    if (!colunas.includes("status")) this.sql.exec("ALTER TABLE projetos ADD COLUMN status TEXT DEFAULT ''");
     this.sql.exec(`CREATE TABLE IF NOT EXISTS config (chave TEXT PRIMARY KEY, valor TEXT)`);
   }
 
@@ -90,21 +94,24 @@ export class ProjetosDB extends DurableObject {
     const id = crypto.randomUUID();
     const agora = Date.now();
     this.sql.exec(
-      `INSERT INTO projetos (id, nome, objetivo, beneficio, responsavel, tipo, prioridade, trimestre, criado, atualizado)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-      id, p.nome, p.objetivo, p.beneficio, p.responsavel, p.tipo, p.prioridade, p.trimestre, agora, agora
+      `INSERT INTO projetos (id, nome, objetivo, beneficio, responsavel, tipo, prioridade, trimestre, status, criado, atualizado)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      id, p.nome, p.objetivo, p.beneficio, p.responsavel, p.tipo, p.prioridade, p.trimestre, p.status, agora, agora
     );
     return { id, ...p, criado: agora, atualizado: agora };
   }
 
+  // Altera só os campos enviados (ex.: { status } ou { trimestre, tipo } ao arrastar)
   atualizar(id, dados) {
-    const p = normalizarProjeto(dados);
-    const c = this.sql.exec(
-      `UPDATE projetos SET nome = ?, objetivo = ?, beneficio = ?, responsavel = ?, tipo = ?, prioridade = ?, trimestre = ?, atualizado = ?
+    const atual = this.sql.exec("SELECT * FROM projetos WHERE id = ?", id).toArray()[0];
+    if (!atual) return false;
+    const p = normalizarProjeto({ ...atual, ...dados });
+    this.sql.exec(
+      `UPDATE projetos SET nome = ?, objetivo = ?, beneficio = ?, responsavel = ?, tipo = ?, prioridade = ?, trimestre = ?, status = ?, atualizado = ?
        WHERE id = ?`,
-      p.nome, p.objetivo, p.beneficio, p.responsavel, p.tipo, p.prioridade, p.trimestre, Date.now(), id
+      p.nome, p.objetivo, p.beneficio, p.responsavel, p.tipo, p.prioridade, p.trimestre, p.status, Date.now(), id
     );
-    return c.rowsWritten > 0;
+    return true;
   }
 
   excluir(id) {
@@ -120,9 +127,9 @@ export class ProjetosDB extends DurableObject {
       const agora = Date.now();
       for (const p of normalizados) {
         this.sql.exec(
-          `INSERT INTO projetos (id, nome, objetivo, beneficio, responsavel, tipo, prioridade, trimestre, criado, atualizado)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-          crypto.randomUUID(), p.nome, p.objetivo, p.beneficio, p.responsavel, p.tipo, p.prioridade, p.trimestre, agora, agora
+          `INSERT INTO projetos (id, nome, objetivo, beneficio, responsavel, tipo, prioridade, trimestre, status, criado, atualizado)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+          crypto.randomUUID(), p.nome, p.objetivo, p.beneficio, p.responsavel, p.tipo, p.prioridade, p.trimestre, p.status, agora, agora
         );
       }
     });
@@ -137,16 +144,6 @@ function json(dados, status = 200) {
   });
 }
 
-function senhaConfere(req, env) {
-  if (!env.ADMIN_PASSWORD) return true;
-  const enviada = req.headers.get("x-senha") || "";
-  const certa = String(env.ADMIN_PASSWORD);
-  if (enviada.length !== certa.length) return false;
-  let dif = 0;
-  for (let i = 0; i < certa.length; i++) dif |= enviada.charCodeAt(i) ^ certa.charCodeAt(i);
-  return dif === 0;
-}
-
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
@@ -159,20 +156,15 @@ export default {
     try {
       if (caminho === "/api/dados" && metodo === "GET") {
         const d = await db.dados();
-        return json({ ...d, exigeSenha: !!env.ADMIN_PASSWORD });
+        return json(d);
       }
-
-      // Daqui para baixo são alterações: exigem a senha (se ADMIN_PASSWORD estiver configurada)
-      if (!senhaConfere(req, env)) return json({ erro: "Senha incorreta." }, 401);
-
-      if (caminho === "/api/login" && metodo === "POST") return json({ ok: true });
 
       if (caminho === "/api/projetos" && metodo === "POST") {
         return json(await db.criar(await req.json()), 201);
       }
 
       const m = caminho.match(/^\/api\/projetos\/([\w-]+)$/);
-      if (m && metodo === "PUT") {
+      if (m && (metodo === "PUT" || metodo === "PATCH")) {
         const ok = await db.atualizar(m[1], await req.json());
         return ok ? json({ ok: true }) : json({ erro: "Projeto não encontrado." }, 404);
       }

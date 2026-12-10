@@ -4,269 +4,404 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projetos para 2027</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231a1a19'/><rect x='7' y='8' width='18' height='4' rx='2' fill='%2370c39f'/><rect x='7' y='14' width='13' height='4' rx='2' fill='%23e0a526'/><rect x='7' y='20' width='9' height='4' rx='2' fill='%235b8db8'/></svg>">
+<meta name="theme-color" content="#1b2129">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231b2129'/><rect x='6' y='7' width='4' height='18' rx='2' fill='%234fb89b'/><rect x='12' y='7' width='4' height='12' rx='2' fill='%23f0b43c'/><rect x='18' y='7' width='4' height='15' rx='2' fill='%237d9fe0'/><rect x='24' y='7' width='3' height='8' rx='1.5' fill='%23ef5b5b'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #1a1a19;
-    --painel: #232321;
-    --campo: #151514;
-    --borda: #373734;
-    --borda-forte: #4a4a46;
-    --texto: #ecebe6;
-    --suave: #a3a29b;
-    --apagado: #6f6e68;
-    --verde: #70c39f;
-    --verde-escuro: #2f5c48;
-    --azul: #5b8db8;
-    --alta: #d9534f;
-    --media: #e0a526;
-    --baixa: #4f8fd6;
-    --raio: 8px;
+    --fundo: #1b2129;
+    --sup: #222a34;
+    --sup-2: #2a3440;
+    --sup-3: #323d4b;
+    --linha: #36424f;
+    --linha-forte: #4a5869;
+    --texto: #edf1f5;
+    --suave: #a0adbc;
+    --apagado: #6e7c8c;
+    --claro: #f4f6f8;
+
+    --funcao: #4fb89b;
+    --pessoal: #7d9fe0;
+
+    --alta: #ef5b5b;
+    --media: #f0b43c;
+    --baixa: #4f9cf0;
+
+    --concluido: #62c27f;
+    --andamento: #45c3d6;
+    --espera: #b394f2;
+
+    --serifa: "Fraunces", Georgia, "Times New Roman", serif;
+    --corpo: "Manrope", "Segoe UI", system-ui, -apple-system, sans-serif;
   }
   * { box-sizing: border-box; }
-  html, body { margin: 0; background: var(--bg); color: var(--texto); }
-  body { font: 14px/1.45 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
-  .pagina { max-width: 1080px; margin: 0 auto; padding: 22px 28px 60px; }
-  h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 700; margin: 0; }
-  h1 { font-size: 30px; letter-spacing: .2px; }
-  .subtitulo { color: var(--suave); margin: 4px 0 18px; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--fundo); color: var(--texto); font: 14px/1.5 var(--corpo); }
+  button, input, textarea, select { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--claro); outline-offset: 2px; }
+  [hidden] { display: none !important; }
 
-  button { font: inherit; color: inherit; cursor: pointer; }
-  .abas, .filtros { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-  .abas { margin-bottom: 14px; }
-  .filtros { margin-bottom: 14px; }
-  .filtros .rotulo { color: var(--suave); font-size: 13px; margin-right: 2px; }
-  .chip {
-    background: #222220; border: 1px solid var(--borda); border-radius: 6px;
-    padding: 6px 12px; color: var(--texto); transition: background .12s, border-color .12s;
-  }
-  .abas .chip { padding: 7px 10px; font-size: 14px; }
-  .filtros .chip { padding: 5px 10px; font-size: 13px; }
-  .chip:hover { border-color: var(--borda-forte); }
-  .chip.ativo { background: #f1f0eb; color: #1a1a19; border-color: #f1f0eb; }
+  .pagina { max-width: 1180px; margin: 0 auto; padding: 36px 32px 64px; }
 
-  .painel { background: var(--painel); border: 1px solid var(--borda); border-radius: 10px; padding: 16px 14px; max-width: 625px; }
-  label { display: block; color: var(--suave); font-size: 12px; margin: 0 0 5px; }
-  .campo { margin-bottom: 12px; }
-  input[type=text], input[type=password], input[type=number], textarea, select {
-    width: 100%; background: var(--campo); color: var(--texto);
-    border: 1px solid var(--borda); border-radius: 6px; padding: 7px 9px; font: inherit; font-size: 13px;
+  /* ---------- Topo ---------- */
+  .topo { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; padding-bottom: 26px; border-bottom: 1px solid var(--linha); }
+  .marca .pre { font-family: var(--serifa); font-size: 22px; font-weight: 500; color: var(--suave); display: block; margin-bottom: -6px; }
+  .marca h1 {
+    font-family: var(--serifa); font-weight: 700; font-size: clamp(72px, 11vw, 128px);
+    line-height: .9; letter-spacing: -.04em; margin: 0; font-variation-settings: "opsz" 144;
   }
-  textarea { min-height: 48px; resize: vertical; }
-  input:focus, textarea:focus, select:focus { outline: none; border-color: var(--verde); }
-  select { appearance: auto; }
-  .duas { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .acoes { display: flex; gap: 8px; align-items: center; margin-top: 4px; flex-wrap: wrap; }
+  .marca p { margin: 10px 0 0; color: var(--suave); font-size: 15px; }
+  .ano-progresso { min-width: 260px; flex: 0 1 320px; }
+  .ano-progresso .frase { color: var(--suave); font-size: 13px; margin-bottom: 8px; }
+  .ano-progresso .frase b { color: var(--texto); font-weight: 700; }
+  .barra { display: flex; height: 8px; border-radius: 4px; overflow: hidden; background: var(--sup-2); }
+  .barra span { display: block; height: 100%; transition: width .4s ease; }
+  .barra .b-concluido { background: var(--concluido); }
+  .barra .b-andamento { background: var(--andamento); }
+  .barra .b-espera { background: var(--espera); }
+  .barra-legenda { display: flex; gap: 14px; margin-top: 8px; font-size: 12px; color: var(--suave); flex-wrap: wrap; }
+
+  /* ---------- Navegação ---------- */
+  .navegacao { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin: 22px 0 26px; }
+  .segmentos { display: inline-flex; background: var(--sup); border: 1px solid var(--linha); border-radius: 10px; padding: 3px; }
+  .segmentos button { border: 0; background: transparent; color: var(--suave); padding: 7px 16px; border-radius: 7px; font-weight: 600; font-size: 14px; }
+  .segmentos button:hover { color: var(--texto); }
+  .segmentos button.ativo { background: var(--claro); color: var(--fundo); }
+  .filtros { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .filtros .rotulo { color: var(--apagado); font-size: 13px; margin-right: 4px; }
+  .pilula {
+    display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--linha); background: transparent;
+    border-radius: 999px; padding: 4px 12px 4px 4px; font-size: 13px; font-weight: 600; color: var(--suave);
+  }
+  .pilula.so-texto { padding: 5px 12px; }
+  .pilula:hover { border-color: var(--linha-forte); color: var(--texto); }
+  .pilula.ativo { background: var(--sup-3); border-color: var(--linha-forte); color: var(--texto); }
+  .espaco { flex: 1; }
+  .btn-fantasma { border: 1px solid var(--linha); background: transparent; color: var(--suave); border-radius: 8px; padding: 6px 12px; font-size: 13px; font-weight: 600; }
+  .btn-fantasma:hover { color: var(--texto); border-color: var(--linha-forte); }
+
+  .avatar {
+    width: 22px; height: 22px; border-radius: 50%; display: inline-grid; place-items: center; flex-shrink: 0;
+    font-size: 11px; font-weight: 700; color: #10151b; background: hsl(var(--h, 200) 55% 68%);
+  }
+
+  /* ---------- Gerenciar ---------- */
+  .gerenciar { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 32px; align-items: start; }
+  .formulario { background: var(--sup); border: 1px solid var(--linha); border-radius: 14px; padding: 22px; position: sticky; top: 20px; }
+  .formulario h2 { font-family: var(--serifa); font-size: 22px; font-weight: 600; margin: 0 0 16px; }
+  .campo { margin-bottom: 16px; }
+  .campo > label, .campo > .rot { display: block; font-size: 12.5px; font-weight: 600; color: var(--suave); margin-bottom: 6px; }
+  input[type=text], input[type=number], textarea {
+    width: 100%; background: var(--fundo); border: 1px solid var(--linha); border-radius: 8px; padding: 9px 11px; font-size: 14px;
+  }
+  textarea { min-height: 64px; resize: vertical; line-height: 1.45; }
+  input:focus, textarea:focus { outline: none; border-color: var(--funcao); box-shadow: 0 0 0 3px rgba(79, 184, 155, .18); }
+  .opcoes { display: flex; flex-wrap: wrap; gap: 6px; }
+  .opcoes input { position: absolute; opacity: 0; pointer-events: none; }
+  .opcoes label {
+    display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--linha); border-radius: 8px;
+    padding: 6px 11px; font-size: 13px; font-weight: 600; color: var(--suave); cursor: pointer; user-select: none;
+  }
+  .opcoes label:hover { border-color: var(--linha-forte); color: var(--texto); }
+  .opcoes input:checked + label { background: var(--sup-3); border-color: var(--claro); color: var(--texto); }
+  .opcoes input:focus-visible + label { outline: 2px solid var(--claro); outline-offset: 2px; }
+  .opcoes.pessoas-op label { padding-left: 5px; border-radius: 999px; }
+  .ponto { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+  .acoes { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 6px; }
   .btn {
-    background: var(--verde); color: #fff; border: 0; border-radius: 6px; padding: 7px 10px; font-size: 14px;
+    border: 0; border-radius: 9px; padding: 9px 16px; font-weight: 700; font-size: 14px;
+    background: var(--funcao); color: #0e1a16;
   }
-  .btn:hover { filter: brightness(1.07); }
+  .btn:hover { filter: brightness(1.08); }
   .btn:disabled { opacity: .6; cursor: default; }
-  .btn.sec { background: transparent; color: var(--texto); border: 1px solid var(--borda-forte); }
-  .btn.perigo { background: transparent; color: #ef8a86; border: 1px solid #5a2f2d; }
-  .btn.peq { padding: 4px 9px; font-size: 12px; }
+  .btn.sec { background: transparent; color: var(--texto); border: 1px solid var(--linha-forte); }
   .msg { font-size: 13px; color: var(--suave); }
-  .msg.erro { color: #ef8a86; }
+  .msg.erro { color: #ff8f8f; }
 
-  .vazio { color: var(--suave); text-align: center; margin: 40px 0 0; max-width: 625px; }
-
-  /* Lista no Gerenciar */
-  .lista { max-width: 625px; margin-top: 22px; display: grid; gap: 8px; }
-  .lista h3 { font-family: Georgia, serif; font-size: 18px; margin: 10px 0 2px; }
+  .lista h3 { font-family: var(--serifa); font-size: 20px; font-weight: 600; margin: 0 0 10px; display: flex; align-items: baseline; gap: 10px; }
+  .lista h3 .n { font-family: var(--corpo); font-size: 13px; color: var(--apagado); font-weight: 600; }
+  .lista .grupo + .grupo { margin-top: 28px; }
+  .lista .grupo h3::before { content: ""; width: 4px; align-self: stretch; border-radius: 2px; background: var(--funcao); }
+  .lista .grupo.pessoal h3::before { background: var(--pessoal); }
   .item {
-    background: var(--painel); border: 1px solid var(--borda); border-left: 3px solid var(--media);
-    border-radius: 8px; padding: 10px 12px; display: flex; gap: 10px; align-items: flex-start;
+    display: grid; grid-template-columns: 1fr auto; gap: 6px 14px; align-items: start;
+    background: var(--sup); border: 1px solid var(--linha); border-left: 4px solid var(--media);
+    border-radius: 10px; padding: 12px 14px; margin-bottom: 8px;
   }
-  .item .info { flex: 1; min-width: 0; }
-  .item .nome { font-weight: 600; }
-  .item .meta { color: var(--suave); font-size: 12px; margin-top: 2px; }
-  .item .desc { color: var(--suave); font-size: 12.5px; margin-top: 4px; white-space: pre-wrap; overflow-wrap: anywhere; }
-  .item .botoes { display: flex; gap: 6px; flex-shrink: 0; }
-  .item.editando { border-color: var(--verde); }
+  .item.editando { border-color: var(--claro); border-left-color: var(--claro); }
+  .item .nome { font-weight: 700; font-size: 15px; overflow-wrap: anywhere; }
+  .item.concluido .nome { color: var(--suave); text-decoration: line-through; text-decoration-color: var(--apagado); }
+  .item .detalhes { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 6px; }
+  .item .desc { grid-column: 1 / -1; color: var(--suave); font-size: 13px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .item .botoes { display: flex; gap: 4px; }
+  .mini { border: 1px solid transparent; background: transparent; color: var(--suave); border-radius: 7px; padding: 4px 9px; font-size: 12.5px; font-weight: 600; }
+  .mini:hover { border-color: var(--linha); color: var(--texto); }
+  .mini.perigo:hover { color: #ff8f8f; border-color: #5d3438; }
+  .etiqueta { display: inline-flex; align-items: center; gap: 6px; background: var(--sup-2); border-radius: 6px; padding: 2px 8px; font-size: 12px; font-weight: 600; color: var(--suave); }
+  .etiqueta .avatar { width: 18px; height: 18px; font-size: 10px; margin-left: -4px; }
 
-  .config { margin-top: 28px; max-width: 625px; }
-  .config summary { cursor: pointer; color: var(--suave); }
-  .config .painel { margin-top: 10px; }
-  .pessoas { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
-  .pessoa { display: inline-flex; align-items: center; gap: 6px; background: #2c2c2a; border: 1px solid var(--borda); border-radius: 20px; padding: 3px 6px 3px 10px; font-size: 13px; }
-  .pessoa button { background: none; border: 0; color: var(--suave); font-size: 15px; line-height: 1; padding: 0 3px; }
-  .pessoa button:hover { color: #ef8a86; }
+  .status-escolha { grid-column: 1 / -1; display: flex; gap: 6px; flex-wrap: wrap; }
+  .st {
+    display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--linha); background: transparent;
+    border-radius: 999px; padding: 3px 10px 3px 8px; font-size: 12px; font-weight: 600; color: var(--suave);
+  }
+  .st:hover { color: var(--texto); border-color: var(--linha-forte); }
+  .st svg { width: 13px; height: 13px; }
+  .st.ativo.concluido { background: rgba(98, 194, 127, .16); border-color: var(--concluido); color: var(--concluido); }
+  .st.ativo.andamento { background: rgba(69, 195, 214, .14); border-color: var(--andamento); color: var(--andamento); }
+  .st.ativo.espera { background: rgba(179, 148, 242, .15); border-color: var(--espera); color: var(--espera); }
+
+  .config { margin-top: 36px; border-top: 1px solid var(--linha); padding-top: 16px; }
+  .config summary { cursor: pointer; color: var(--suave); font-weight: 600; font-size: 13px; }
+  .config summary:hover { color: var(--texto); }
+  .config .corpo { margin-top: 16px; display: grid; gap: 4px; max-width: 520px; }
+  .duas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .pessoas-lista { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .pessoa { display: inline-flex; align-items: center; gap: 7px; background: var(--sup-2); border-radius: 999px; padding: 3px 4px 3px 4px; font-size: 13px; font-weight: 600; }
+  .pessoa button { border: 0; background: none; color: var(--apagado); font-size: 16px; line-height: 1; padding: 0 6px; }
+  .pessoa button:hover { color: #ff8f8f; }
   .linha { display: flex; gap: 8px; }
   .linha input { flex: 1; }
 
-  /* Apresentação */
-  .resumo { color: var(--suave); font-size: 13px; margin: 2px 0 10px; }
-  .legenda { color: var(--suave); font-size: 12px; margin-bottom: 14px; }
-  .legenda b { font-weight: 600; }
-  .secao { margin: 26px 0 0; }
-  .secao-titulo { border-left: 4px solid var(--verde); padding-left: 10px; margin-bottom: 14px; }
-  .secao.pessoal .secao-titulo { border-left-color: var(--azul); }
-  .secao-titulo h2 { font-size: 22px; line-height: 1.1; }
-  .secao-titulo .qtd { color: var(--suave); font-size: 12px; margin-top: 4px; }
-  .trimestres { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; max-width: 920px; }
-  .trimestre { background: var(--painel); border: 1px solid var(--borda); border-radius: 8px; padding: 9px; min-height: 120px; }
-  .trimestre .tt { color: var(--suave); font-size: 11px; font-weight: 600; letter-spacing: .6px; margin: 4px 0 10px; text-transform: uppercase; }
-  .trimestre .sem { color: var(--apagado); font-size: 12px; }
+  .vazio { border: 1px dashed var(--linha-forte); border-radius: 12px; padding: 36px 24px; text-align: center; color: var(--suave); }
+  .vazio strong { display: block; color: var(--texto); font-family: var(--serifa); font-size: 20px; font-weight: 600; margin-bottom: 4px; }
+
+  /* ---------- Apresentação (quadro em raias) ---------- */
+  .quadro-topo { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
+  .resumo { color: var(--suave); font-size: 14px; }
+  .resumo b { color: var(--texto); }
+  .legenda { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12.5px; color: var(--suave); }
+  .legenda span { display: inline-flex; align-items: center; gap: 6px; }
+  .legenda i { width: 4px; height: 14px; border-radius: 2px; display: inline-block; }
+
+  .quadro { display: grid; grid-template-columns: 168px repeat(4, minmax(0, 1fr)); border: 1px solid var(--linha); border-radius: 14px; overflow: hidden; background: var(--sup); }
+  .cab { padding: 14px 14px 12px; border-bottom: 1px solid var(--linha); border-left: 1px solid var(--linha); }
+  .cab:first-child { border-left: 0; }
+  .cab .t { font-family: var(--serifa); font-size: 26px; font-weight: 600; line-height: 1; }
+  .cab .meses { color: var(--apagado); font-size: 12px; margin-top: 4px; }
+  .raia { padding: 16px 14px; border-left: 4px solid var(--funcao); background: var(--sup); }
+  .raia.pessoal { border-left-color: var(--pessoal); }
+  .raia h2 { font-family: var(--serifa); font-size: 19px; font-weight: 600; line-height: 1.15; margin: 0; }
+  .raia .n { color: var(--suave); font-size: 12.5px; margin-top: 6px; }
+  .raia .n b { color: var(--texto); }
+  .celula { padding: 10px; border-left: 1px solid var(--linha); min-height: 150px; background: var(--fundo); transition: background .15s, box-shadow .15s; }
+  .linha-raia + .linha-raia, .quadro > .sep { border-top: 1px solid var(--linha); }
+  .quadro > .raia:not(:nth-child(6)), .quadro > .celula:not(:nth-child(-n+10)) { border-top: 1px solid var(--linha); }
+  .celula.alvo { background: #213040; box-shadow: inset 0 0 0 2px var(--funcao); }
+  .celula.pessoal.alvo { box-shadow: inset 0 0 0 2px var(--pessoal); }
+  .celula .sem { color: var(--apagado); font-size: 12.5px; padding: 6px 4px; }
+
   .card {
-    display: block; width: 100%; text-align: left; background: #161615; border: 1px solid #2a2a28; border-left: 3px solid var(--media);
-    border-radius: 6px; padding: 8px 9px; margin-bottom: 7px; transition: background .12s;
+    position: relative; display: block; width: 100%; text-align: left; margin-bottom: 8px;
+    background: var(--sup-2); border: 1px solid var(--linha); border-left: 4px solid var(--media); border-radius: 9px;
+    padding: 10px 30px 10px 11px; cursor: grab; user-select: none; -webkit-user-select: none;
   }
-  .card:hover { background: #1d1d1b; }
-  .card .nome { font-weight: 600; font-size: 13.5px; overflow-wrap: anywhere; }
-  .tag { display: inline-block; background: #333330; color: #d6d5cf; border-radius: 10px; padding: 1px 7px; font-size: 11px; margin-top: 6px; }
+  .card:hover { border-color: var(--linha-forte); }
+  .card .nome { font-weight: 700; font-size: 13.5px; line-height: 1.3; overflow-wrap: anywhere; }
+  .card .pe { display: flex; align-items: center; gap: 6px; margin-top: 9px; flex-wrap: wrap; }
+  .card .quem { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--suave); font-weight: 600; }
+  .card .quem .avatar { width: 20px; height: 20px; font-size: 10px; }
+  .card .selo { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 700; border-radius: 999px; padding: 1px 8px 1px 6px; }
+  .card .selo svg { width: 12px; height: 12px; }
+  .selo.concluido { color: var(--concluido); background: rgba(98, 194, 127, .14); }
+  .selo.andamento { color: var(--andamento); background: rgba(69, 195, 214, .13); }
+  .selo.espera { color: var(--espera); background: rgba(179, 148, 242, .14); }
+  .card.concluido { background: #26303a; }
+  .card.concluido .nome { color: var(--suave); text-decoration: line-through; text-decoration-color: var(--apagado); }
+  .card .alca { position: absolute; top: 6px; right: 4px; width: 22px; height: 26px; display: grid; place-items: center; color: var(--apagado); touch-action: none; border-radius: 5px; }
+  .card .alca:hover { color: var(--texto); background: var(--sup-3); }
+  .card.origem { opacity: .35; }
+  .fantasma { position: fixed; left: 0; top: 0; z-index: 50; pointer-events: none; margin: 0; cursor: grabbing; box-shadow: 0 14px 30px rgba(0, 0, 0, .45); transform-origin: center; }
+  body.arrastando, body.arrastando * { cursor: grabbing !important; }
+
   .p-alta { border-left-color: var(--alta) !important; }
   .p-media { border-left-color: var(--media) !important; }
   .p-baixa { border-left-color: var(--baixa) !important; }
-  .cor-alta { color: var(--alta); } .cor-media { color: var(--media); } .cor-baixa { color: var(--baixa); }
+  .c-alta { background: var(--alta); } .c-media { background: var(--media); } .c-baixa { background: var(--baixa); }
 
-  /* Detalhe */
-  .fundo { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 10; }
-  .fundo.aberto { display: flex; }
-  .modal { background: var(--painel); border: 1px solid var(--borda); border-left: 4px solid var(--media); border-radius: 10px; padding: 20px 22px; width: min(560px, 100%); max-height: 90vh; overflow: auto; }
-  .modal h2 { font-size: 22px; margin-bottom: 6px; }
-  .modal .meta { color: var(--suave); font-size: 13px; margin-bottom: 14px; }
-  .modal h4 { margin: 12px 0 4px; font-size: 12px; color: var(--suave); text-transform: uppercase; letter-spacing: .5px; font-weight: 600; }
-  .modal p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
-  .modal .fechar { margin-top: 18px; }
+  .dica { color: var(--apagado); font-size: 12.5px; margin-top: 12px; }
 
-  .rodape { margin-top: 40px; color: var(--apagado); font-size: 12px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-  .rodape .btn { font-size: 12px; }
+  /* ---------- Detalhe ---------- */
+  .fundo-modal { position: fixed; inset: 0; background: rgba(10, 14, 19, .72); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 40; }
+  .fundo-modal.aberto { display: flex; animation: aparece .16s ease-out; }
+  .modal { background: var(--sup); border: 1px solid var(--linha); border-top: 5px solid var(--media); border-radius: 14px; padding: 24px 26px; width: min(580px, 100%); max-height: 90vh; overflow: auto; }
+  .modal h2 { font-family: var(--serifa); font-size: 28px; font-weight: 600; line-height: 1.15; margin: 0 0 12px; overflow-wrap: anywhere; }
+  .modal .detalhes { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 18px; }
+  .modal .bloco { margin-top: 16px; }
+  .modal .bloco h4 { margin: 0 0 4px; font-size: 12.5px; color: var(--suave); font-weight: 700; }
+  .modal .bloco p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; }
+  .modal .bloco p.vazio-txt { color: var(--apagado); }
+  .modal .status-grande { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .modal .status-grande .st { justify-content: center; padding: 9px 10px; font-size: 13.5px; border-radius: 10px; }
+  .modal .status-grande .st svg { width: 16px; height: 16px; }
+  .modal .mover { display: flex; gap: 6px; flex-wrap: wrap; }
+  .modal .mover button { border: 1px solid var(--linha); background: transparent; color: var(--suave); border-radius: 8px; padding: 5px 12px; font-weight: 700; font-size: 13px; }
+  .modal .mover button:hover { color: var(--texto); border-color: var(--linha-forte); }
+  .modal .mover button.ativo { background: var(--claro); color: var(--fundo); border-color: var(--claro); }
+  .modal .acoes { margin-top: 22px; justify-content: flex-end; }
+  @keyframes aparece { from { opacity: 0; } to { opacity: 1; } }
 
-  @media (max-width: 760px) {
-    .pagina { padding: 18px 14px 50px; }
-    .trimestres { grid-template-columns: 1fr 1fr; }
+  .rodape { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--linha); color: var(--apagado); font-size: 12.5px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+  .aviso { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--claro); color: var(--fundo); padding: 9px 16px; border-radius: 9px; font-weight: 700; font-size: 13.5px; z-index: 60; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+
+  /* Tela cheia da apresentação */
+  body.cheia .topo .ano-progresso, body.cheia .rodape { display: none; }
+
+  @media (max-width: 960px) {
+    .gerenciar { grid-template-columns: 1fr; }
+    .formulario { position: static; }
+  }
+  @media (max-width: 820px) {
+    .pagina { padding: 24px 16px 48px; }
+    .quadro { grid-template-columns: repeat(4, minmax(150px, 1fr)); overflow-x: auto; }
+    .quadro { display: block; }
+    .quadro .cab { display: none; }
+    .celula { border-left: 0; min-height: 70px; }
+    .celula::before { content: attr(data-rotulo); display: block; color: var(--suave); font-size: 12px; font-weight: 700; margin: 2px 2px 8px; }
+    .raia { border-top: 1px solid var(--linha); }
     .duas { grid-template-columns: 1fr; }
   }
-  @media (max-width: 440px) { .trimestres { grid-template-columns: 1fr; } }
-  [hidden] { display: none !important; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
 </style>
 </head>
 <body>
 <div class="pagina">
-  <h1 id="titulo">Projetos para 2027</h1>
-  <div class="subtitulo">Proposta de iniciativas para o próximo ano</div>
+  <header class="topo">
+    <div class="marca">
+      <span class="pre">Projetos para</span>
+      <h1 id="ano">2027</h1>
+      <p>Proposta de iniciativas para o próximo ano</p>
+    </div>
+    <div class="ano-progresso" id="progresso"></div>
+  </header>
 
-  <div class="abas">
-    <button class="chip" data-aba="gerenciar">Gerenciar</button>
-    <button class="chip" data-aba="apresentacao">Apresentação</button>
+  <div class="navegacao">
+    <div class="segmentos" role="tablist">
+      <button data-aba="gerenciar" role="tab">Gerenciar</button>
+      <button data-aba="apresentacao" role="tab">Apresentação</button>
+    </div>
+    <div class="filtros" id="filtros"></div>
+    <span class="espaco"></span>
+    <button class="btn-fantasma" id="tela-cheia" hidden>Tela cheia</button>
   </div>
-
-  <div class="filtros" id="filtros"></div>
 
   <!-- GERENCIAR -->
   <section id="tela-gerenciar" hidden>
-    <div id="caixa-senha" class="painel" hidden>
-      <div class="campo">
-        <label for="senha">Senha de edição</label>
-        <input type="password" id="senha" autocomplete="current-password">
-      </div>
-      <div class="acoes">
-        <button class="btn" id="entrar">Entrar</button>
-        <span class="msg" id="msg-senha"></span>
-      </div>
-    </div>
-
-    <div id="area-edicao" hidden>
-      <form class="painel" id="form" autocomplete="off">
+    <div class="gerenciar">
+      <form class="formulario" id="form" autocomplete="off">
+        <h2 id="form-titulo">Novo projeto</h2>
         <div class="campo">
           <label for="f-nome">Nome do projeto</label>
-          <input type="text" id="f-nome" maxlength="120" required>
+          <input type="text" id="f-nome" maxlength="120" placeholder="Ex.: Novo MES">
         </div>
         <div class="campo">
           <label for="f-objetivo">Objetivo</label>
-          <textarea id="f-objetivo" maxlength="2000"></textarea>
+          <textarea id="f-objetivo" maxlength="2000" placeholder="O que o projeto vai resolver"></textarea>
         </div>
         <div class="campo">
           <label for="f-beneficio">Benefício esperado</label>
-          <textarea id="f-beneficio" maxlength="2000"></textarea>
+          <textarea id="f-beneficio" maxlength="2000" placeholder="O ganho para a área"></textarea>
         </div>
-        <div class="duas">
-          <div class="campo">
-            <label for="f-responsavel">Responsável</label>
-            <select id="f-responsavel"></select>
+        <div class="campo">
+          <span class="rot">Responsável</span>
+          <div class="opcoes pessoas-op" id="f-responsavel"></div>
+        </div>
+        <div class="campo">
+          <span class="rot">Tipo</span>
+          <div class="opcoes">
+            <input type="radio" name="tipo" id="t-funcao" value="funcao" checked><label for="t-funcao"><span class="ponto" style="background:var(--funcao)"></span>Da função</label>
+            <input type="radio" name="tipo" id="t-pessoal" value="pessoal"><label for="t-pessoal"><span class="ponto" style="background:var(--pessoal)"></span>Pessoal</label>
           </div>
-          <div class="campo">
-            <label for="f-tipo">Tipo</label>
-            <select id="f-tipo">
-              <option value="funcao">Da função</option>
-              <option value="pessoal">Pessoal</option>
-            </select>
+        </div>
+        <div class="campo">
+          <span class="rot">Prioridade</span>
+          <div class="opcoes">
+            <input type="radio" name="prioridade" id="p-alta" value="alta"><label for="p-alta"><span class="ponto c-alta"></span>Alta</label>
+            <input type="radio" name="prioridade" id="p-media" value="media" checked><label for="p-media"><span class="ponto c-media"></span>Média</label>
+            <input type="radio" name="prioridade" id="p-baixa" value="baixa"><label for="p-baixa"><span class="ponto c-baixa"></span>Baixa</label>
           </div>
-          <div class="campo">
-            <label for="f-prioridade">Prioridade</label>
-            <select id="f-prioridade">
-              <option value="alta">Alta</option>
-              <option value="media" selected>Média</option>
-              <option value="baixa">Baixa</option>
-            </select>
-          </div>
-          <div class="campo">
-            <label for="f-trimestre">Trimestre</label>
-            <select id="f-trimestre">
-              <option value="1">T1</option>
-              <option value="2">T2</option>
-              <option value="3">T3</option>
-              <option value="4">T4</option>
-            </select>
+        </div>
+        <div class="campo">
+          <span class="rot">Trimestre</span>
+          <div class="opcoes">
+            <input type="radio" name="trimestre" id="q1" value="1" checked><label for="q1">T1</label>
+            <input type="radio" name="trimestre" id="q2" value="2"><label for="q2">T2</label>
+            <input type="radio" name="trimestre" id="q3" value="3"><label for="q3">T3</label>
+            <input type="radio" name="trimestre" id="q4" value="4"><label for="q4">T4</label>
           </div>
         </div>
         <div class="acoes">
           <button type="submit" class="btn" id="btn-salvar">Adicionar projeto</button>
           <button type="button" class="btn sec" id="btn-cancelar" hidden>Cancelar</button>
-          <span class="msg" id="msg-form"></span>
+          <span class="msg" id="msg-form" role="status"></span>
         </div>
       </form>
 
-      <div id="lista" class="lista"></div>
+      <div>
+        <div class="lista" id="lista"></div>
 
-      <details class="config" id="config">
-        <summary>Configurações (equipe, ano e pessoas)</summary>
-        <div class="painel">
-          <div class="duas">
-            <div class="campo">
-              <label for="c-equipe">Nome da equipe (botão “Mostrar”)</label>
-              <input type="text" id="c-equipe" maxlength="40">
+        <details class="config" id="config">
+          <summary>Configurar equipe, ano e responsáveis</summary>
+          <div class="corpo">
+            <div class="duas">
+              <div class="campo">
+                <label for="c-equipe">Nome da equipe</label>
+                <input type="text" id="c-equipe" maxlength="40">
+              </div>
+              <div class="campo">
+                <label for="c-ano">Ano</label>
+                <input type="number" id="c-ano" min="2000" max="2100">
+              </div>
             </div>
             <div class="campo">
-              <label for="c-ano">Ano dos projetos</label>
-              <input type="number" id="c-ano" min="2000" max="2100">
+              <span class="rot">Responsáveis</span>
+              <div class="pessoas-lista" id="c-pessoas"></div>
+              <div class="linha">
+                <input type="text" id="c-nova" maxlength="60" placeholder="Nome da pessoa">
+                <button type="button" class="btn sec" id="c-add">Adicionar</button>
+              </div>
+            </div>
+            <div class="acoes">
+              <button type="button" class="btn" id="c-salvar">Salvar configuração</button>
+              <span class="msg" id="msg-config" role="status"></span>
             </div>
           </div>
-          <label>Responsáveis</label>
-          <div class="pessoas" id="c-pessoas"></div>
-          <div class="linha campo">
-            <input type="text" id="c-nova" maxlength="60" placeholder="Nome da pessoa">
-            <button type="button" class="btn sec" id="c-add">Adicionar</button>
-          </div>
-          <div class="acoes">
-            <button type="button" class="btn" id="c-salvar">Salvar configurações</button>
-            <span class="msg" id="msg-config"></span>
-          </div>
-        </div>
-      </details>
+        </details>
+      </div>
     </div>
-    <div class="vazio" id="vazio-gerenciar" hidden>Nenhum projeto ainda. Adicione o primeiro em Gerenciar.</div>
   </section>
 
   <!-- APRESENTAÇÃO -->
   <section id="tela-apresentacao" hidden>
-    <div class="resumo" id="resumo"></div>
-    <div class="legenda">Cor da borda: <b class="cor-alta">vermelho</b> = alta, <b class="cor-media">amarelo</b> = média, <b class="cor-baixa">azul</b> = baixa prioridade</div>
-    <div id="secoes"></div>
+    <div class="quadro-topo">
+      <div class="resumo" id="resumo"></div>
+      <div class="legenda">
+        <span><i class="c-alta"></i>Alta</span>
+        <span><i class="c-media"></i>Média</span>
+        <span><i class="c-baixa"></i>Baixa prioridade</span>
+      </div>
+    </div>
+    <div class="quadro" id="quadro"></div>
+    <div class="dica">Arraste um projeto para outro trimestre. Clique nele para marcar o status.</div>
   </section>
 
-  <div class="rodape">
-    <span id="status">Carregando…</span>
-    <span style="flex:1"></span>
-    <button class="btn sec peq" id="exportar">Exportar backup</button>
-    <button class="btn sec peq" id="importar" hidden>Importar backup</button>
-    <button class="btn sec peq" id="sair" hidden>Sair</button>
+  <footer class="rodape">
+    <span id="status-conexao">Carregando…</span>
+    <span class="espaco"></span>
+    <button class="btn-fantasma" id="exportar">Exportar backup</button>
+    <button class="btn-fantasma" id="importar">Importar backup</button>
     <input type="file" id="arquivo" accept="application/json,.json" hidden>
-  </div>
+  </footer>
 </div>
 
-<div class="fundo" id="fundo">
-  <div class="modal" id="modal" role="dialog" aria-modal="true"></div>
+<div class="fundo-modal" id="fundo-modal">
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-titulo"></div>
 </div>
 
 <script>
@@ -274,37 +409,49 @@
   const $ = (s) => document.querySelector(s);
   const PRIO = { alta: "Alta", media: "Média", baixa: "Baixa" };
   const TIPO = { funcao: "Da função", pessoal: "Pessoal" };
+  const MESES = ["", "jan – mar", "abr – jun", "jul – set", "out – dez"];
+  const ICONES = {
+    concluido: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg>',
+    andamento: '<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/></svg>',
+    espera: '<svg viewBox="0 0 16 16" fill="currentColor"><rect x="4" y="3" width="2.8" height="10" rx="1"/><rect x="9.2" y="3" width="2.8" height="10" rx="1"/></svg>',
+  };
+  const STATUS = { andamento: "Em andamento", concluido: "Concluído", espera: "Em espera" };
+  const ORDEM_STATUS = ["andamento", "concluido", "espera"];
+  const ALCA = '<svg width="10" height="16" viewBox="0 0 10 16" fill="currentColor"><circle cx="2.5" cy="3" r="1.4"/><circle cx="7.5" cy="3" r="1.4"/><circle cx="2.5" cy="8" r="1.4"/><circle cx="7.5" cy="8" r="1.4"/><circle cx="2.5" cy="13" r="1.4"/><circle cx="7.5" cy="13" r="1.4"/></svg>';
 
   const guardar = {
     get(k) { try { return localStorage.getItem(k); } catch { return null; } },
     set(k, v) { try { localStorage.setItem(k, v); } catch {} },
-    del(k) { try { localStorage.removeItem(k); } catch {} },
   };
 
   const estado = {
     projetos: [],
     config: { equipe: "WSFM", ano: 2027, pessoas: [] },
-    exigeSenha: false,
-    senha: guardar.get("projetos-senha") || "",
-    liberado: false,
-    aba: guardar.get("projetos-aba") || "gerenciar",
+    aba: guardar.get("projetos-aba") || "apresentacao",
     filtro: guardar.get("projetos-filtro") || "todos",
     editando: null,
     pessoasRascunho: null,
+    detalhe: null,
   };
 
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const matiz = (nome) => { let h = 0; for (const c of String(nome)) h = (h * 31 + c.charCodeAt(0)) % 360; return (h * 7 + 160) % 360; };
+  const avatar = (nome) => nome ? `<span class="avatar" style="--h:${matiz(nome)}" aria-hidden="true">${esc(nome.trim()[0].toUpperCase())}</span>` : "";
+  const selo = (s) => s ? `<span class="selo ${s}">${ICONES[s]}${STATUS[s]}</span>` : "";
+
+  function avisar(texto) {
+    document.querySelectorAll(".aviso").forEach((x) => x.remove());
+    const a = document.createElement("div");
+    a.className = "aviso"; a.textContent = texto; a.setAttribute("role", "status");
+    document.body.append(a);
+    setTimeout(() => a.remove(), 2200);
+  }
 
   async function api(caminho, opcoes = {}) {
-    const headers = { "content-type": "application/json" };
-    if (estado.senha) headers["x-senha"] = estado.senha;
-    const r = await fetch(caminho, { ...opcoes, headers: { ...headers, ...(opcoes.headers || {}) } });
+    const r = await fetch(caminho, { ...opcoes, headers: { "content-type": "application/json" } });
     let corpo = null;
     try { corpo = await r.json(); } catch {}
-    if (!r.ok) {
-      if (r.status === 401) { estado.liberado = false; estado.senha = ""; guardar.del("projetos-senha"); render(); }
-      throw new Error((corpo && corpo.erro) || "Falha na comunicação (" + r.status + ").");
-    }
+    if (!r.ok) throw new Error((corpo && corpo.erro) || "Não foi possível salvar. Verifique a conexão e tente de novo.");
     return corpo;
   }
 
@@ -313,96 +460,128 @@
       const d = await api("/api/dados");
       estado.projetos = d.projetos || [];
       estado.config = d.config;
-      estado.exigeSenha = d.exigeSenha;
-      if (!estado.exigeSenha) estado.liberado = true;
-      else if (estado.senha && !estado.liberado) {
-        try { await api("/api/login", { method: "POST", body: "{}" }); estado.liberado = true; } catch {}
-      }
-      $("#status").textContent = "Atualizado às " + new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+      $("#status-conexao").textContent = "Atualizado às " + new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
       render();
     } catch (e) {
-      $("#status").textContent = silencioso ? "Sem conexão — tentando de novo…" : e.message;
+      $("#status-conexao").textContent = silencioso ? "Sem conexão. Tentando de novo…" : e.message;
     }
   }
 
-  function filtrados() {
-    if (estado.filtro === "todos") return estado.projetos;
-    return estado.projetos.filter((p) => p.responsavel === estado.filtro);
+  async function alterar(id, campos, mensagem) {
+    const p = estado.projetos.find((x) => x.id === id);
+    if (!p) return;
+    const antes = { ...p };
+    Object.assign(p, campos);
+    render();
+    try {
+      await api("/api/projetos/" + id, { method: "PATCH", body: JSON.stringify(campos) });
+      if (mensagem) avisar(mensagem);
+    } catch (e) {
+      Object.assign(p, antes); render(); avisar(e.message);
+    }
   }
+
+  const filtrados = () => estado.filtro === "todos" ? estado.projetos : estado.projetos.filter((p) => p.responsavel === estado.filtro);
 
   // ---------- Render geral ----------
   function render() {
     const ano = estado.config.ano;
-    $("#titulo").textContent = "Projetos para " + ano;
+    $("#ano").textContent = ano;
     document.title = "Projetos para " + ano;
 
-    document.querySelectorAll(".abas .chip").forEach((b) => b.classList.toggle("ativo", b.dataset.aba === estado.aba));
+    document.querySelectorAll(".segmentos button").forEach((b) => {
+      const ativo = b.dataset.aba === estado.aba;
+      b.classList.toggle("ativo", ativo); b.setAttribute("aria-selected", ativo);
+    });
     $("#tela-gerenciar").hidden = estado.aba !== "gerenciar";
     $("#tela-apresentacao").hidden = estado.aba !== "apresentacao";
+    $("#tela-cheia").hidden = estado.aba !== "apresentacao";
 
     const pessoas = estado.config.pessoas;
     if (estado.filtro !== "todos" && !pessoas.includes(estado.filtro)) estado.filtro = "todos";
-    $("#filtros").innerHTML = '<span class="rotulo">Mostrar:</span>' +
-      [["todos", estado.config.equipe], ...pessoas.map((p) => [p, p])]
-        .map(([v, t]) => `<button class="chip${estado.filtro === v ? " ativo" : ""}" data-filtro="${esc(v)}">${esc(t)}</button>`).join("");
+    $("#filtros").innerHTML = '<span class="rotulo">Mostrar</span>' +
+      `<button class="pilula so-texto${estado.filtro === "todos" ? " ativo" : ""}" data-filtro="todos">${esc(estado.config.equipe)}</button>` +
+      pessoas.map((p) => `<button class="pilula${estado.filtro === p ? " ativo" : ""}" data-filtro="${esc(p)}">${avatar(p)}${esc(p)}</button>`).join("");
 
-    $("#importar").hidden = !estado.liberado;
-    $("#sair").hidden = !(estado.exigeSenha && estado.liberado);
+    renderProgresso();
+    if (estado.aba === "gerenciar") renderGerenciar(); else renderQuadro();
+    if (estado.detalhe) abrirDetalhe(estado.detalhe);
+  }
 
-    if (estado.aba === "gerenciar") renderGerenciar(); else renderApresentacao();
+  function renderProgresso() {
+    const lista = filtrados();
+    const total = lista.length;
+    const conta = (s) => lista.filter((p) => p.status === s).length;
+    const c = conta("concluido"), a = conta("andamento"), e = conta("espera");
+    const pct = (n) => total ? (n / total * 100) + "%" : "0";
+    $("#progresso").innerHTML = total ? `
+      <div class="frase"><b>${c} de ${total}</b> ${total === 1 ? "projeto concluído" : "projetos concluídos"}</div>
+      <div class="barra" role="img" aria-label="${c} concluídos, ${a} em andamento, ${e} em espera">
+        <span class="b-concluido" style="width:${pct(c)}"></span><span class="b-andamento" style="width:${pct(a)}"></span><span class="b-espera" style="width:${pct(e)}"></span>
+      </div>
+      <div class="barra-legenda">
+        <span><span class="ponto" style="background:var(--concluido)"></span> ${c} concluído${c === 1 ? "" : "s"}</span>
+        <span><span class="ponto" style="background:var(--andamento)"></span> ${a} em andamento</span>
+        <span><span class="ponto" style="background:var(--espera)"></span> ${e} em espera</span>
+      </div>` : "";
+  }
+
+  function botoesStatus(p, classe = "") {
+    return `<div class="${classe || "status-escolha"}">` + ORDEM_STATUS.map((s) =>
+      `<button type="button" class="st ${s}${p.status === s ? " ativo" : ""}" data-status="${s}" data-id="${p.id}" aria-pressed="${p.status === s}">${ICONES[s]}${STATUS[s]}</button>`
+    ).join("") + "</div>";
   }
 
   // ---------- Gerenciar ----------
-  function renderGerenciar() {
-    const travado = estado.exigeSenha && !estado.liberado;
-    $("#caixa-senha").hidden = !travado;
-    $("#area-edicao").hidden = travado;
-    $("#vazio-gerenciar").hidden = true;
-    if (travado) return;
+  function marcar(nome, valor) {
+    const el = document.querySelector(`input[name="${nome}"][value="${CSS.escape(String(valor))}"]`);
+    if (el) el.checked = true;
+  }
+  const valor = (nome) => (document.querySelector(`input[name="${nome}"]:checked`) || {}).value;
 
-    // Opções de responsável (mantém valor de projeto antigo mesmo se a pessoa saiu da lista)
-    const sel = $("#f-responsavel");
-    const atual = sel.value;
+  function renderGerenciar() {
+    const atual = valor("responsavel");
     const opts = [...estado.config.pessoas];
     const editado = estado.editando && estado.projetos.find((p) => p.id === estado.editando);
     if (editado && editado.responsavel && !opts.includes(editado.responsavel)) opts.push(editado.responsavel);
-    sel.innerHTML = opts.map((p) => `<option>${esc(p)}</option>`).join("");
-    if (opts.includes(atual)) sel.value = atual;
-    else if (estado.filtro !== "todos" && opts.includes(estado.filtro)) sel.value = estado.filtro;
+    $("#f-responsavel").innerHTML = opts.map((p, i) =>
+      `<input type="radio" name="responsavel" id="r-${i}" value="${esc(p)}"><label for="r-${i}">${avatar(p)}${esc(p)}</label>`).join("")
+      || '<span class="msg">Cadastre responsáveis em “Configurar equipe”.</span>';
+    if (atual && opts.includes(atual)) marcar("responsavel", atual);
+    else if (estado.filtro !== "todos" && opts.includes(estado.filtro)) marcar("responsavel", estado.filtro);
+    else if (opts.length) marcar("responsavel", opts[0]);
 
+    $("#form-titulo").textContent = estado.editando ? "Editar projeto" : "Novo projeto";
     $("#btn-salvar").textContent = estado.editando ? "Salvar alterações" : "Adicionar projeto";
     $("#btn-cancelar").hidden = !estado.editando;
 
     const lista = filtrados();
     if (!lista.length) {
-      $("#lista").innerHTML = "";
-      $("#vazio-gerenciar").hidden = false;
-      $("#vazio-gerenciar").textContent = estado.projetos.length
-        ? "Nenhum projeto para " + estado.filtro + " ainda."
-        : "Nenhum projeto ainda. Adicione o primeiro em Gerenciar.";
+      $("#lista").innerHTML = `<div class="vazio"><strong>${estado.projetos.length ? "Nada para " + esc(estado.filtro) + " ainda" : "Nenhum projeto ainda"}</strong>Preencha o formulário ao lado para adicionar o primeiro.</div>`;
     } else {
-      let html = "";
-      for (const tipo of ["funcao", "pessoal"]) {
-        const doTipo = lista.filter((p) => p.tipo === tipo);
-        if (!doTipo.length) continue;
-        html += `<h3>${tipo === "funcao" ? "Projetos da função" : "Projetos pessoais"} <span class="msg">(${doTipo.length})</span></h3>`;
-        html += doTipo.map((p) => `
-          <div class="item p-${p.prioridade}${estado.editando === p.id ? " editando" : ""}">
-            <div class="info">
+      $("#lista").innerHTML = [["funcao", "Projetos da função"], ["pessoal", "Projetos pessoais"]].map(([tipo, titulo]) => {
+        const doTipo = lista.filter((p) => p.tipo === tipo).sort((a, b) => a.trimestre - b.trimestre || a.criado - b.criado);
+        if (!doTipo.length) return "";
+        return `<div class="grupo ${tipo}"><h3>${titulo}<span class="n">${doTipo.length}</span></h3>` + doTipo.map((p) => `
+          <div class="item p-${p.prioridade}${p.status === "concluido" ? " concluido" : ""}${estado.editando === p.id ? " editando" : ""}">
+            <div>
               <div class="nome">${esc(p.nome)}</div>
-              <div class="meta">T${p.trimestre} · ${esc(p.responsavel || "Sem responsável")} · Prioridade ${PRIO[p.prioridade]}</div>
-              ${p.objetivo ? `<div class="desc">${esc(p.objetivo)}</div>` : ""}
+              <div class="detalhes">
+                <span class="etiqueta">T${p.trimestre}</span>
+                ${p.responsavel ? `<span class="etiqueta">${avatar(p.responsavel)}${esc(p.responsavel)}</span>` : ""}
+                <span class="etiqueta"><span class="ponto c-${p.prioridade}"></span>${PRIO[p.prioridade]}</span>
+              </div>
             </div>
             <div class="botoes">
-              <button class="btn sec peq" data-editar="${p.id}">Editar</button>
-              <button class="btn perigo peq" data-excluir="${p.id}">Excluir</button>
+              <button class="mini" data-editar="${p.id}">Editar</button>
+              <button class="mini perigo" data-excluir="${p.id}">Excluir</button>
             </div>
-          </div>`).join("");
-      }
-      $("#lista").innerHTML = html;
+            ${p.objetivo ? `<div class="desc">${esc(p.objetivo)}</div>` : ""}
+            ${botoesStatus(p)}
+          </div>`).join("") + "</div>";
+      }).join("");
     }
 
-    // Configurações
     if (!$("#config").open || estado.pessoasRascunho === null) {
       $("#c-equipe").value = estado.config.equipe;
       $("#c-ano").value = estado.config.ano;
@@ -413,16 +592,14 @@
 
   function renderPessoas() {
     $("#c-pessoas").innerHTML = estado.pessoasRascunho.length
-      ? estado.pessoasRascunho.map((p, i) => `<span class="pessoa">${esc(p)}<button type="button" title="Remover" data-remover="${i}">×</button></span>`).join("")
-      : '<span class="msg">Nenhuma pessoa cadastrada.</span>';
+      ? estado.pessoasRascunho.map((p, i) => `<span class="pessoa">${avatar(p)}${esc(p)}<button type="button" aria-label="Remover ${esc(p)}" data-remover="${i}">×</button></span>`).join("")
+      : '<span class="msg">Nenhum responsável cadastrado.</span>';
   }
 
   function limparForm() {
     estado.editando = null;
-    $("#f-nome").value = "";
-    $("#f-objetivo").value = "";
-    $("#f-beneficio").value = "";
-    $("#f-prioridade").value = "media";
+    $("#f-nome").value = ""; $("#f-objetivo").value = ""; $("#f-beneficio").value = "";
+    marcar("prioridade", "media");
   }
 
   function editar(id) {
@@ -433,88 +610,175 @@
     $("#f-nome").value = p.nome;
     $("#f-objetivo").value = p.objetivo || "";
     $("#f-beneficio").value = p.beneficio || "";
-    $("#f-responsavel").value = p.responsavel;
-    $("#f-tipo").value = p.tipo;
-    $("#f-prioridade").value = p.prioridade;
-    $("#f-trimestre").value = String(p.trimestre);
+    marcar("responsavel", p.responsavel); marcar("tipo", p.tipo); marcar("prioridade", p.prioridade); marcar("trimestre", p.trimestre);
     $("#msg-form").textContent = "";
-    window.scrollTo({ top: 0, behavior: "smooth" });
-    $("#f-nome").focus();
+    $("#form").scrollIntoView({ behavior: "smooth", block: "start" });
+    $("#f-nome").focus({ preventScroll: true });
   }
 
-  // ---------- Apresentação ----------
-  function renderApresentacao() {
+  // ---------- Quadro ----------
+  function renderQuadro() {
     const lista = filtrados();
     const altas = lista.filter((p) => p.prioridade === "alta").length;
-    $("#resumo").textContent = `${lista.length} ${lista.length === 1 ? "projeto" : "projetos"} · ${altas} de alta prioridade`;
+    $("#resumo").innerHTML = `<b>${lista.length}</b> ${lista.length === 1 ? "projeto" : "projetos"}, <b>${altas}</b> de alta prioridade`;
     const ano = estado.config.ano;
     const ordemPrio = { alta: 0, media: 1, baixa: 2 };
 
-    $("#secoes").innerHTML = [["funcao", "Projetos da função"], ["pessoal", "Projetos pessoais"]].map(([tipo, titulo]) => {
+    let html = '<div class="cab"></div>' + [1, 2, 3, 4].map((t) => `<div class="cab"><div class="t">T${t}</div><div class="meses">${MESES[t]} ${ano}</div></div>`).join("");
+    for (const [tipo, titulo] of [["funcao", "Projetos da função"], ["pessoal", "Projetos pessoais"]]) {
       const doTipo = lista.filter((p) => p.tipo === tipo);
-      const colunas = [1, 2, 3, 4].map((t) => {
+      const feitos = doTipo.filter((p) => p.status === "concluido").length;
+      html += `<div class="raia ${tipo}"><h2>${titulo}</h2><div class="n"><b>${doTipo.length}</b> ${doTipo.length === 1 ? "projeto" : "projetos"}${doTipo.length ? `, ${feitos} concluído${feitos === 1 ? "" : "s"}` : ""}</div></div>`;
+      for (const t of [1, 2, 3, 4]) {
         const cards = doTipo.filter((p) => p.trimestre === t)
-          .sort((a, b) => ordemPrio[a.prioridade] - ordemPrio[b.prioridade] || a.criado - b.criado)
-          .map((p) => `<button class="card p-${p.prioridade}" data-ver="${p.id}">
+          .sort((a, b) => (a.status === "concluido") - (b.status === "concluido") || ordemPrio[a.prioridade] - ordemPrio[b.prioridade] || a.criado - b.criado)
+          .map((p) => `<button class="card p-${p.prioridade}${p.status === "concluido" ? " concluido" : ""}" data-ver="${p.id}" data-id="${p.id}">
               <div class="nome">${esc(p.nome)}</div>
-              ${p.responsavel ? `<span class="tag">${esc(p.responsavel)}</span>` : ""}
+              <div class="pe">${p.responsavel ? `<span class="quem">${avatar(p.responsavel)}${esc(p.responsavel)}</span>` : ""}${selo(p.status)}</div>
+              <span class="alca" aria-hidden="true">${ALCA}</span>
             </button>`).join("");
-        return `<div class="trimestre"><div class="tt">T${t} · ${ano}</div>${cards || '<div class="sem">—</div>'}</div>`;
-      }).join("");
-      return `<div class="secao ${tipo}">
-          <div class="secao-titulo"><h2>${titulo}</h2><div class="qtd">${doTipo.length} ${doTipo.length === 1 ? "projeto" : "projetos"}</div></div>
-          <div class="trimestres">${colunas}</div>
-        </div>`;
-    }).join("");
+        html += `<div class="celula ${tipo}" data-tipo="${tipo}" data-tri="${t}" data-rotulo="T${t} · ${MESES[t]}">${cards || '<div class="sem">Sem projetos</div>'}</div>`;
+      }
+    }
+    $("#quadro").innerHTML = html;
   }
 
+  // ---------- Detalhe ----------
   function abrirDetalhe(id) {
     const p = estado.projetos.find((x) => x.id === id);
-    if (!p) return;
+    if (!p) { fecharDetalhe(); return; }
+    const jaAberto = estado.detalhe === id && $("#fundo-modal").classList.contains("aberto");
+    estado.detalhe = id;
     const m = $("#modal");
-    m.className = "modal p-" + p.prioridade;
+    m.style.borderTopColor = `var(--${p.prioridade})`;
     m.innerHTML = `
-      <h2>${esc(p.nome)}</h2>
-      <div class="meta">T${p.trimestre} · ${estado.config.ano} · ${TIPO[p.tipo]} · ${esc(p.responsavel || "Sem responsável")} · Prioridade <b class="cor-${p.prioridade}">${PRIO[p.prioridade]}</b></div>
-      <h4>Objetivo</h4><p>${esc(p.objetivo) || '<span class="msg">Não informado.</span>'}</p>
-      <h4>Benefício esperado</h4><p>${esc(p.beneficio) || '<span class="msg">Não informado.</span>'}</p>
-      <div class="acoes fechar">
-        <button class="btn sec" data-fechar>Fechar</button>
-        ${estado.liberado ? `<button class="btn sec" data-ir-editar="${p.id}">Editar</button>` : ""}
+      <h2 id="modal-titulo">${esc(p.nome)}</h2>
+      <div class="detalhes">
+        <span class="etiqueta">${TIPO[p.tipo]}</span>
+        ${p.responsavel ? `<span class="etiqueta">${avatar(p.responsavel)}${esc(p.responsavel)}</span>` : ""}
+        <span class="etiqueta"><span class="ponto c-${p.prioridade}"></span>Prioridade ${PRIO[p.prioridade].toLowerCase()}</span>
+      </div>
+      <div class="bloco"><h4>Status</h4>${botoesStatus(p, "status-grande")}</div>
+      <div class="bloco"><h4>Trimestre</h4><div class="mover">${[1, 2, 3, 4].map((t) => `<button data-mover="${t}" data-id="${p.id}" class="${p.trimestre === t ? "ativo" : ""}">T${t}</button>`).join("")}</div></div>
+      <div class="bloco"><h4>Objetivo</h4><p class="${p.objetivo ? "" : "vazio-txt"}">${esc(p.objetivo) || "Não informado"}</p></div>
+      <div class="bloco"><h4>Benefício esperado</h4><p class="${p.beneficio ? "" : "vazio-txt"}">${esc(p.beneficio) || "Não informado"}</p></div>
+      <div class="acoes">
+        <button class="btn sec" data-ir-editar="${p.id}">Editar</button>
+        <button class="btn" data-fechar>Fechar</button>
       </div>`;
-    $("#fundo").classList.add("aberto");
+    $("#fundo-modal").classList.add("aberto");
+    if (!jaAberto) m.querySelector("[data-fechar]").focus();
   }
-  const fecharDetalhe = () => $("#fundo").classList.remove("aberto");
+  function fecharDetalhe() {
+    const id = estado.detalhe;
+    estado.detalhe = null;
+    $("#fundo-modal").classList.remove("aberto");
+    const card = id && document.querySelector(`.card[data-id="${id}"]`);
+    if (card) card.focus({ preventScroll: true });
+  }
+
+  // ---------- Arrastar entre trimestres ----------
+  let arr = null, acabouDeArrastar = false;
+  const quadro = $("#quadro");
+
+  quadro.addEventListener("pointerdown", (e) => {
+    const card = e.target.closest(".card");
+    if (!card || e.button !== 0) return;
+    // No toque, arrasta pela alça (o resto do card continua rolando a página)
+    if (e.pointerType !== "mouse" && !e.target.closest(".alca")) return;
+    const r = card.getBoundingClientRect();
+    arr = { card, id: card.dataset.id, x: e.clientX, y: e.clientY, dx: e.clientX - r.left, dy: e.clientY - r.top, w: r.width, ativo: false, alvo: null };
+    card.setPointerCapture(e.pointerId);
+  });
+
+  quadro.addEventListener("pointermove", (e) => {
+    if (!arr) return;
+    if (!arr.ativo) {
+      if (Math.hypot(e.clientX - arr.x, e.clientY - arr.y) < 6) return;
+      arr.ativo = true;
+      arr.fantasma = arr.card.cloneNode(true);
+      arr.fantasma.classList.add("fantasma");
+      arr.fantasma.style.width = arr.w + "px";
+      document.body.append(arr.fantasma);
+      arr.card.classList.add("origem");
+      document.body.classList.add("arrastando");
+    }
+    e.preventDefault();
+    arr.fantasma.style.transform = `translate(${e.clientX - arr.dx}px, ${e.clientY - arr.dy}px) rotate(-1.5deg)`;
+    const el = document.elementFromPoint(e.clientX, e.clientY);
+    const celula = el && el.closest(".celula");
+    if (celula !== arr.alvo) {
+      if (arr.alvo) arr.alvo.classList.remove("alvo");
+      arr.alvo = celula;
+      if (celula) celula.classList.add("alvo");
+    }
+    // rola a página perto das bordas
+    if (e.clientY < 60) window.scrollBy(0, -12); else if (e.clientY > innerHeight - 60) window.scrollBy(0, 12);
+  });
+
+  function soltar(cancelado) {
+    if (!arr) return;
+    const { ativo, alvo, id, card } = arr;
+    if (ativo) {
+      arr.fantasma.remove();
+      card.classList.remove("origem");
+      document.body.classList.remove("arrastando");
+      if (alvo) alvo.classList.remove("alvo");
+      acabouDeArrastar = true;
+      setTimeout(() => (acabouDeArrastar = false), 50);
+    }
+    arr = null;
+    if (!ativo || cancelado || !alvo) return;
+    const p = estado.projetos.find((x) => x.id === id);
+    const tri = +alvo.dataset.tri, tipo = alvo.dataset.tipo;
+    if (p && (p.trimestre !== tri || p.tipo !== tipo)) {
+      alterar(id, { trimestre: tri, tipo }, `“${p.nome}” movido para T${tri}`);
+    }
+  }
+  quadro.addEventListener("pointerup", () => soltar(false));
+  quadro.addEventListener("pointercancel", () => soltar(true));
 
   // ---------- Eventos ----------
   document.addEventListener("click", async (ev) => {
     const alvo = ev.target.closest("button");
-    if (!alvo) {
-      if (ev.target === $("#fundo")) fecharDetalhe();
-      return;
-    }
+    if (!alvo) { if (ev.target === $("#fundo-modal")) fecharDetalhe(); return; }
     const d = alvo.dataset;
 
-    if (d.aba) { estado.aba = d.aba; guardar.set("projetos-aba", d.aba); fecharDetalhe(); render(); return; }
+    if (d.aba) { estado.aba = d.aba; guardar.set("projetos-aba", d.aba); render(); return; }
     if (d.filtro) { estado.filtro = d.filtro; guardar.set("projetos-filtro", d.filtro); render(); return; }
-    if (d.ver) { abrirDetalhe(d.ver); return; }
+    if (d.ver) { if (!acabouDeArrastar) abrirDetalhe(d.ver); return; }
     if ("fechar" in d) { fecharDetalhe(); return; }
-    if (d.irEditar) { fecharDetalhe(); estado.aba = "gerenciar"; guardar.set("projetos-aba", "gerenciar"); render(); editar(d.irEditar); return; }
+    if (d.status) {
+      const p = estado.projetos.find((x) => x.id === d.id);
+      if (!p) return;
+      const novo = p.status === d.status ? "" : d.status;
+      alterar(p.id, { status: novo }, novo ? `Marcado como ${STATUS[novo].toLowerCase()}` : "Status removido");
+      return;
+    }
+    if (d.mover) {
+      const p = estado.projetos.find((x) => x.id === d.id);
+      if (p && p.trimestre !== +d.mover) alterar(p.id, { trimestre: +d.mover }, `Movido para T${d.mover}`);
+      return;
+    }
+    if (d.irEditar) { const id = d.irEditar; fecharDetalhe(); estado.aba = "gerenciar"; guardar.set("projetos-aba", "gerenciar"); render(); editar(id); return; }
     if (d.editar) { editar(d.editar); return; }
     if (d.excluir) {
       const p = estado.projetos.find((x) => x.id === d.excluir);
-      if (!p || !confirm(`Excluir o projeto "${p.nome}"?`)) return;
+      if (!p || !confirm(`Excluir o projeto “${p.nome}”?`)) return;
       try {
         await api("/api/projetos/" + p.id, { method: "DELETE" });
         if (estado.editando === p.id) limparForm();
+        avisar("Projeto excluído");
         await carregar();
-      } catch (e) { alert(e.message); }
+      } catch (e) { avisar(e.message); }
       return;
     }
     if (d.remover !== undefined) { estado.pessoasRascunho.splice(+d.remover, 1); renderPessoas(); return; }
   });
 
-  document.addEventListener("keydown", (ev) => { if (ev.key === "Escape") fecharDetalhe(); });
+  document.addEventListener("keydown", (ev) => {
+    if (ev.key === "Escape") { if (arr) soltar(true); else if (estado.detalhe) fecharDetalhe(); }
+  });
 
   $("#form").addEventListener("submit", async (ev) => {
     ev.preventDefault();
@@ -522,46 +786,33 @@
       nome: $("#f-nome").value,
       objetivo: $("#f-objetivo").value,
       beneficio: $("#f-beneficio").value,
-      responsavel: $("#f-responsavel").value,
-      tipo: $("#f-tipo").value,
-      prioridade: $("#f-prioridade").value,
-      trimestre: +$("#f-trimestre").value,
+      responsavel: valor("responsavel") || "",
+      tipo: valor("tipo"),
+      prioridade: valor("prioridade"),
+      trimestre: +valor("trimestre"),
     };
-    if (!dados.nome.trim()) { $("#msg-form").textContent = "Informe o nome do projeto."; $("#msg-form").className = "msg erro"; return; }
+    const msg = $("#msg-form");
+    if (!dados.nome.trim()) { msg.textContent = "Dê um nome ao projeto."; msg.className = "msg erro"; $("#f-nome").focus(); return; }
     const btn = $("#btn-salvar");
     btn.disabled = true;
     try {
       if (estado.editando) {
-        await api("/api/projetos/" + estado.editando, { method: "PUT", body: JSON.stringify(dados) });
-        $("#msg-form").textContent = "Alterações salvas.";
+        await api("/api/projetos/" + estado.editando, { method: "PATCH", body: JSON.stringify(dados) });
+        avisar("Alterações salvas");
       } else {
         await api("/api/projetos", { method: "POST", body: JSON.stringify(dados) });
-        $("#msg-form").textContent = "Projeto adicionado.";
+        avisar("Projeto adicionado");
       }
-      $("#msg-form").className = "msg";
+      msg.textContent = "";
       limparForm();
       await carregar();
       $("#f-nome").focus();
     } catch (e) {
-      $("#msg-form").textContent = e.message; $("#msg-form").className = "msg erro";
+      msg.textContent = e.message; msg.className = "msg erro";
     } finally { btn.disabled = false; }
   });
 
   $("#btn-cancelar").addEventListener("click", () => { limparForm(); $("#msg-form").textContent = ""; renderGerenciar(); });
-
-  async function entrar() {
-    estado.senha = $("#senha").value;
-    try {
-      await api("/api/login", { method: "POST", body: "{}" });
-      estado.liberado = true;
-      guardar.set("projetos-senha", estado.senha);
-      $("#senha").value = ""; $("#msg-senha").textContent = "";
-      render();
-    } catch (e) { $("#msg-senha").textContent = e.message; $("#msg-senha").className = "msg erro"; }
-  }
-  $("#entrar").addEventListener("click", entrar);
-  $("#senha").addEventListener("keydown", (e) => { if (e.key === "Enter") entrar(); });
-  $("#sair").addEventListener("click", () => { estado.senha = ""; estado.liberado = false; guardar.del("projetos-senha"); limparForm(); render(); });
 
   $("#c-add").addEventListener("click", () => {
     const nome = $("#c-nova").value.trim();
@@ -573,10 +824,20 @@
   $("#c-salvar").addEventListener("click", async () => {
     try {
       await api("/api/config", { method: "PUT", body: JSON.stringify({ equipe: $("#c-equipe").value, ano: $("#c-ano").value, pessoas: estado.pessoasRascunho }) });
-      $("#msg-config").textContent = "Configurações salvas."; $("#msg-config").className = "msg";
+      $("#msg-config").textContent = ""; avisar("Configuração salva");
       estado.pessoasRascunho = null;
       await carregar();
     } catch (e) { $("#msg-config").textContent = e.message; $("#msg-config").className = "msg erro"; }
+  });
+
+  $("#tela-cheia").addEventListener("click", () => {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
+  });
+  document.addEventListener("fullscreenchange", () => {
+    const cheia = !!document.fullscreenElement;
+    document.body.classList.toggle("cheia", cheia);
+    $("#tela-cheia").textContent = cheia ? "Sair da tela cheia" : "Tela cheia";
   });
 
   $("#exportar").addEventListener("click", () => {
@@ -595,18 +856,19 @@
     try {
       const dados = JSON.parse(await f.text());
       const lista = Array.isArray(dados) ? dados : dados.projetos;
-      if (!Array.isArray(lista)) throw new Error("Arquivo inválido.");
+      if (!Array.isArray(lista)) throw new Error("Esse arquivo não é um backup deste site.");
       if (!confirm(`Substituir os ${estado.projetos.length} projetos atuais pelos ${lista.length} do arquivo?`)) return;
       await api("/api/importar", { method: "POST", body: JSON.stringify({ projetos: lista }) });
       if (dados.config) await api("/api/config", { method: "PUT", body: JSON.stringify(dados.config) });
       await carregar();
-      alert("Backup importado.");
-    } catch (e) { alert(e.message); }
+      avisar("Backup importado");
+    } catch (e) { avisar(e.message); }
   });
 
-  // Atualiza sozinho a cada 20 s (quando outra pessoa edita)
-  setInterval(() => { if (!document.hidden && !estado.editando) carregar(true); }, 20000);
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) carregar(true); });
+  // Atualiza sozinho a cada 20 s, para ver o que outras pessoas mudaram
+  const ocupado = () => arr || estado.editando || document.activeElement?.matches("input, textarea");
+  setInterval(() => { if (!document.hidden && !ocupado()) carregar(true); }, 20000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && !ocupado()) carregar(true); });
 
   render();
   carregar();

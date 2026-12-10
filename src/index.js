@@ -262,7 +262,7 @@ export class ProjetosDB extends DurableObject {
        WHERE id = ?`,
       p.nome, p.objetivo, p.beneficio, p.responsavel, p.tipo, p.prioridade, p.trimestre, p.status, Date.now(), id
     );
-    return true;
+    return { id, ...p };
   }
 
   excluir(id) {
@@ -316,8 +316,8 @@ export default {
 
       const m = caminho.match(/^\/api\/projetos\/([\w-]+)$/);
       if (m && (metodo === "PUT" || metodo === "PATCH")) {
-        const ok = await db.atualizar(m[1], await req.json());
-        return ok ? json({ ok: true }) : json({ erro: "Projeto não encontrado." }, 404);
+        const salvo = await db.atualizar(m[1], await req.json());
+        return salvo ? json({ ok: true, projeto: salvo }) : json({ erro: "Projeto não encontrado." }, 404);
       }
       if (m && metodo === "DELETE") {
         const ok = await db.excluir(m[1]);

@@ -647,8 +647,14 @@
     if ("status" in campos) { estado.destaque = id; setTimeout(() => { if (estado.destaque === id) estado.destaque = null; }, 800); }
     render();
     try {
-      await api("/api/projetos/" + id, { method: "PATCH", body: JSON.stringify(campos) });
-      if (mensagem) avisar(mensagem);
+      const r = await api("/api/projetos/" + id, { method: "PATCH", body: JSON.stringify(campos) });
+      // Confere se o servidor gravou exatamente o que foi pedido (ex.: durante uma atualização do site)
+      const salvo = r && r.projeto;
+      const diferente = salvo && Object.keys(campos).some((k) => String(salvo[k]) !== String(campos[k]));
+      if (diferente) {
+        Object.assign(p, salvo); render();
+        avisar("O site está sendo atualizado. Aguarde um minuto, recarregue a página e tente de novo.");
+      } else if (mensagem) avisar(mensagem);
     } catch (e) {
       Object.assign(p, antes); render(); avisar(e.message);
     }

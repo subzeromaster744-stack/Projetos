@@ -107,6 +107,8 @@
   .btn-fantasma { border: 1px solid var(--linha); background: transparent; color: var(--suave); border-radius: 8px; padding: 6px 12px; font-size: 13px; font-weight: 600; }
   .btn-fantasma:hover { color: var(--texto); border-color: var(--linha-forte); }
 
+  .avatar.equipe { background: var(--claro); color: var(--fundo); }
+  .avatar.equipe svg { width: 68%; height: 68%; }
   .avatar {
     width: 22px; height: 22px; border-radius: 50%; display: inline-grid; place-items: center; flex-shrink: 0;
     font-size: 11px; font-weight: 700; color: #10151b; background: hsl(var(--h, 200) 55% 68%);
@@ -596,7 +598,10 @@
 
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const matiz = (nome) => { let h = 0; for (const c of String(nome)) h = (h * 31 + c.charCodeAt(0)) % 360; return (h * 7 + 160) % 360; };
-  const avatar = (nome) => nome ? `<span class="avatar" style="--h:${matiz(nome)}" aria-hidden="true">${esc(nome.trim()[0].toUpperCase())}</span>` : "";
+  const ehEquipe = (nome) => nome && nome === estado.config.equipe;
+  const avatar = (nome) => !nome ? "" : ehEquipe(nome)
+    ? `<span class="avatar equipe" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="5.5" cy="5.5" r="2.4"/><circle cx="10.8" cy="5.5" r="2.4"/><path d="M1 13.2c0-2.4 2-4 4.5-4s4.5 1.6 4.5 4zM10.2 9.2c2.6-.2 4.8 1.4 4.8 4h-4c0-1.6-.3-2.9-.8-4z"/></svg></span>`
+    : `<span class="avatar" style="--h:${matiz(nome)}" aria-hidden="true">${esc(nome.trim()[0].toUpperCase())}</span>`;
   const selo = (s) => s ? `<span class="selo ${s}">${ICONES[s]}${STATUS[s]}</span>` : "";
 
   function avisar(texto) {
@@ -643,7 +648,8 @@
     }
   }
 
-  const filtrados = () => estado.filtro === "todos" ? estado.projetos : estado.projetos.filter((p) => p.responsavel === estado.filtro);
+  // Projetos da equipe (WSFM) são dos dois, então aparecem no filtro de cada pessoa
+  const filtrados = () => estado.filtro === "todos" ? estado.projetos : estado.projetos.filter((p) => p.responsavel === estado.filtro || ehEquipe(p.responsavel));
 
   // ---------- Render geral ----------
   function render(opcoes = {}) {
@@ -712,7 +718,7 @@
 
   function renderGerenciar() {
     const atual = valor("responsavel");
-    const opts = [...estado.config.pessoas];
+    const opts = [estado.config.equipe, ...estado.config.pessoas.filter((p) => p !== estado.config.equipe)];
     const editado = estado.editando && estado.projetos.find((p) => p.id === estado.editando);
     if (editado && editado.responsavel && !opts.includes(editado.responsavel)) opts.push(editado.responsavel);
     $("#f-responsavel").innerHTML = opts.map((p, i) =>
@@ -720,7 +726,7 @@
       || '<span class="msg">Cadastre responsáveis em “Configurar equipe”.</span>';
     if (atual && opts.includes(atual)) marcar("responsavel", atual);
     else if (estado.filtro !== "todos" && opts.includes(estado.filtro)) marcar("responsavel", estado.filtro);
-    else if (opts.length) marcar("responsavel", opts[0]);
+    else marcar("responsavel", opts[0]);
 
     $("#form-titulo").textContent = estado.editando ? "Editar projeto" : "Novo projeto";
     $("#btn-salvar").textContent = estado.editando ? "Salvar alterações" : "Adicionar projeto";

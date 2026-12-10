@@ -1,0 +1,13 @@
+{
+  "name": "projetos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site para criar e apresentar os projetos do ano (Cloudflare Workers + Durable Object SQLite)",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projetos para 2027</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231a1a19'/><rect x='7' y='8' width='18' height='4' rx='2' fill='%2370c39f'/><rect x='7' y='14' width='13' height='4' rx='2' fill='%23e0a526'/><rect x='7' y='20' width='9' height='4' rx='2' fill='%235b8db8'/></svg>">
+<style>
+  :root {
+    --bg: #1a1a19;
+    --painel: #232321;
+    --campo: #151514;
+    --borda: #373734;
+    --borda-forte: #4a4a46;
+    --texto: #ecebe6;
+    --suave: #a3a29b;
+    --apagado: #6f6e68;
+    --verde: #70c39f;
+    --verde-escuro: #2f5c48;
+    --azul: #5b8db8;
+    --alta: #d9534f;
+    --media: #e0a526;
+    --baixa: #4f8fd6;
+    --raio: 8px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--texto); }
+  body { font: 14px/1.45 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+  .pagina { max-width: 1080px; margin: 0 auto; padding: 22px 28px 60px; }
+  h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 700; margin: 0; }
+  h1 { font-size: 30px; letter-spacing: .2px; }
+  .subtitulo { color: var(--suave); margin: 4px 0 18px; }
+
+  button { font: inherit; color: inherit; cursor: pointer; }
+  .abas, .filtros { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .abas { margin-bottom: 14px; }
+  .filtros { margin-bottom: 14px; }
+  .filtros .rotulo { color: var(--suave); font-size: 13px; margin-right: 2px; }
+  .chip {
+    background: #222220; border: 1px solid var(--borda); border-radius: 6px;
+    padding: 6px 12px; color: var(--texto); transition: background .12s, border-color .12s;
+  }
+  .abas .chip { padding: 7px 10px; font-size: 14px; }
+  .filtros .chip { padding: 5px 10px; font-size: 13px; }
+  .chip:hover { border-color: var(--borda-forte); }
+  .chip.ativo { background: #f1f0eb; color: #1a1a19; border-color: #f1f0eb; }
+
+  .painel { background: var(--painel); border: 1px solid var(--borda); border-radius: 10px; padding: 16px 14px; max-width: 625px; }
+  label { display: block; color: var(--suave); font-size: 12px; margin: 0 0 5px; }
+  .campo { margin-bottom: 12px; }
+  input[type=text], input[type=password], input[type=number], textarea, select {
+    width: 100%; background: var(--campo); color: var(--texto);
+    border: 1px solid var(--borda); border-radius: 6px; padding: 7px 9px; font: inherit; font-size: 13px;
+  }
+  textarea { min-height: 48px; resize: vertical; }
+  input:focus, textarea:focus, select:focus { outline: none; border-color: var(--verde); }
+  select { appearance: auto; }
+  .duas { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .acoes { display: flex; gap: 8px; align-items: center; margin-top: 4px; flex-wrap: wrap; }
+  .btn {
+    background: var(--verde); color: #fff; border: 0; border-radius: 6px; padding: 7px 10px; font-size: 14px;
+  }
+  .btn:hover { filter: brightness(1.07); }
+  .btn:disabled { opacity: .6; cursor: default; }
+  .btn.sec { background: transparent; color: var(--texto); border: 1px solid var(--borda-forte); }
+  .btn.perigo { background: transparent; color: #ef8a86; border: 1px solid #5a2f2d; }
+  .btn.peq { padding: 4px 9px; font-size: 12px; }
+  .msg { font-size: 13px; color: var(--suave); }
+  .msg.erro { color: #ef8a86; }
+
+  .vazio { color: var(--suave); text-align: center; margin: 40px 0 0; max-width: 625px; }
+
+  /* Lista no Gerenciar */
+  .lista { max-width: 625px; margin-top: 22px; display: grid; gap: 8px; }
+  .lista h3 { font-family: Georgia, serif; font-size: 18px; margin: 10px 0 2px; }
+  .item {
+    background: var(--painel); border: 1px solid var(--borda); border-left: 3px solid var(--media);
+    border-radius: 8px; padding: 10px 12px; display: flex; gap: 10px; align-items: flex-start;
+  }
+  .item .info { flex: 1; min-width: 0; }
+  .item .nome { font-weight: 600; }
+  .item .meta { color: var(--suave); font-size: 12px; margin-top: 2px; }
+  .item .desc { color: var(--suave); font-size: 12.5px; margin-top: 4px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .item .botoes { display: flex; gap: 6px; flex-shrink: 0; }
+  .item.editando { border-color: var(--verde); }
+
+  .config { margin-top: 28px; max-width: 625px; }
+  .config summary { cursor: pointer; color: var(--suave); }
+  .config .painel { margin-top: 10px; }
+  .pessoas { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .pessoa { display: inline-flex; align-items: center; gap: 6px; background: #2c2c2a; border: 1px solid var(--borda); border-radius: 20px; padding: 3px 6px 3px 10px; font-size: 13px; }
+  .pessoa button { background: none; border: 0; color: var(--suave); font-size: 15px; line-height: 1; padding: 0 3px; }
+  .pessoa button:hover { color: #ef8a86; }
+  .linha { display: flex; gap: 8px; }
+  .linha input { flex: 1; }
+
+  /* Apresentação */
+  .resumo { color: var(--suave); font-size: 13px; margin: 2px 0 10px; }
+  .legenda { color: var(--suave); font-size: 12px; margin-bottom: 14px; }
+  .legenda b { font-weight: 600; }
+  .secao { margin: 26px 0 0; }
+  .secao-titulo { border-left: 4px solid var(--verde); padding-left: 10px; margin-bottom: 14px; }
+  .secao.pessoal .secao-titulo { border-left-color: var(--azul); }
+  .secao-titulo h2 { font-size: 22px; line-height: 1.1; }
+  .secao-titulo .qtd { color: var(--suave); font-size: 12px; margin-top: 4px; }
+  .trimestres { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; max-width: 920px; }
+  .trimestre { background: var(--painel); border: 1px solid var(--borda); border-radius: 8px; padding: 9px; min-height: 120px; }
+  .trimestre .tt { color: var(--suave); font-size: 11px; font-weight: 600; letter-spacing: .6px; margin: 4px 0 10px; text-transform: uppercase; }
+  .trimestre .sem { color: var(--apagado); font-size: 12px; }
+  .card {
+    display: block; width: 100%; text-align: left; background: #161615; border: 1px solid #2a2a28; border-left: 3px solid var(--media);
+    border-radius: 6px; padding: 8px 9px; margin-bottom: 7px; transition: background .12s;
+  }
+  .card:hover { background: #1d1d1b; }
+  .card .nome { font-weight: 600; font-size: 13.5px; overflow-wrap: anywhere; }
+  .tag { display: inline-block; background: #333330; color: #d6d5cf; border-radius: 10px; padding: 1px 7px; font-size: 11px; margin-top: 6px; }
+  .p-alta { border-left-color: var(--alta) !important; }
+  .p-media { border-left-color: var(--media) !important; }
+  .p-baixa { border-left-color: var(--baixa) !important; }
+  .cor-alta { color: var(--alta); } .cor-media { color: var(--media); } .cor-baixa { color: var(--baixa); }
+
+  /* Detalhe */
+  .fundo { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 10; }
+  .fundo.aberto { display: flex; }
+  .modal { background: var(--painel); border: 1px solid var(--borda); border-left: 4px solid var(--media); border-radius: 10px; padding: 20px 22px; width: min(560px, 100%); max-height: 90vh; overflow: auto; }
+  .modal h2 { font-size: 22px; margin-bottom: 6px; }
+  .modal .meta { color: var(--suave); font-size: 13px; margin-bottom: 14px; }
+  .modal h4 { margin: 12px 0 4px; font-size: 12px; color: var(--suave); text-transform: uppercase; letter-spacing: .5px; font-weight: 600; }
+  .modal p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .modal .fechar { margin-top: 18px; }
+
+  .rodape { margin-top: 40px; color: var(--apagado); font-size: 12px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .rodape .btn { font-size: 12px; }
+
+  @media (max-width: 760px) {
+    .pagina { padding: 18px 14px 50px; }
+    .trimestres { grid-template-columns: 1fr 1fr; }
+    .duas { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 440px) { .trimestres { grid-template-columns: 1fr; } }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="pagina">
+  <h1 id="titulo">Projetos para 2027</h1>
+  <div class="subtitulo">Proposta de iniciativas para o próximo ano</div>
+
+  <div class="abas">
+    <button class="chip" data-aba="gerenciar">Gerenciar</button>
+    <button class="chip" data-aba="apresentacao">Apresentação</button>
+  </div>
+
+  <div class="filtros" id="filtros"></div>
+
+  <!-- GERENCIAR -->
+  <section id="tela-gerenciar" hidden>
+    <div id="caixa-senha" class="painel" hidden>
+      <div class="campo">
+        <label for="senha">Senha de edição</label>
+        <input type="password" id="senha" autocomplete="current-password">
+      </div>
+      <div class="acoes">
+        <button class="btn" id="entrar">Entrar</button>
+        <span class="msg" id="msg-senha"></span>
+      </div>
+    </div>
+
+    <div id="area-edicao" hidden>
+      <form class="painel" id="form" autocomplete="off">
+        <div class="campo">
+          <label for="f-nome">Nome do projeto</label>
+          <input type="text" id="f-nome" maxlength="120" required>
+        </div>
+        <div class="campo">
+          <label for="f-objetivo">Objetivo</label>
+          <textarea id="f-objetivo" maxlength="2000"></textarea>
+        </div>
+        <div class="campo">
+          <label for="f-beneficio">Benefício esperado</label>
+          <textarea id="f-beneficio" maxlength="2000"></textarea>
+        </div>
+        <div class="duas">
+          <div class="campo">
+            <label for="f-responsavel">Responsável</label>
+            <select id="f-responsavel"></select>
+          </div>
+          <div class="campo">
+            <label for="f-tipo">Tipo</label>
+            <select id="f-tipo">
+              <option value="funcao">Da função</option>
+              <option value="pessoal">Pessoal</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="f-prioridade">Prioridade</label>
+            <select id="f-prioridade">
+              <option value="alta">Alta</option>
+              <option value="media" selected>Média</option>
+              <option value="baixa">Baixa</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="f-trimestre">Trimestre</label>
+            <select id="f-trimestre">
+              <option value="1">T1</option>
+              <option value="2">T2</option>
+              <option value="3">T3</option>
+              <option value="4">T4</option>
+            </select>
+          </div>
+        </div>
+        <div class="acoes">
+          <button type="submit" class="btn" id="btn-salvar">Adicionar projeto</button>
+          <button type="button" class="btn sec" id="btn-cancelar" hidden>Cancelar</button>
+          <span class="msg" id="msg-form"></span>
+        </div>
+      </form>
+
+      <div id="lista" class="lista"></div>
+
+      <details class="config" id="config">
+        <summary>Configurações (equipe, ano e pessoas)</summary>
+        <div class="painel">
+          <div class="duas">
+            <div class="campo">
+              <label for="c-equipe">Nome da equipe (botão “Mostrar”)</label>
+              <input type="text" id="c-equipe" maxlength="40">
+            </div>
+            <div class="campo">
+              <label for="c-ano">Ano dos projetos</label>
+              <input type="number" id="c-ano" min="2000" max="2100">
+            </div>
+          </div>
+          <label>Responsáveis</label>
+          <div class="pessoas" id="c-pessoas"></div>
+          <div class="linha campo">
+            <input type="text" id="c-nova" maxlength="60" placeholder="Nome da pessoa">
+            <button type="button" class="btn sec" id="c-add">Adicionar</button>
+          </div>
+          <div class="acoes">
+            <button type="button" class="btn" id="c-salvar">Salvar configurações</button>
+            <span class="msg" id="msg-config"></span>
+          </div>
+        </div>
+      </details>
+    </div>
+    <div class="vazio" id="vazio-gerenciar" hidden>Nenhum projeto ainda. Adicione o primeiro em Gerenciar.</div>
+  </section>
+
+  <!-- APRESENTAÇÃO -->
+  <section id="tela-apresentacao" hidden>
+    <div class="resumo" id="resumo"></div>
+    <div class="legenda">Cor da borda: <b class="cor-alta">vermelho</b> = alta, <b class="cor-media">amarelo</b> = média, <b class="cor-baixa">azul</b> = baixa prioridade</div>
+    <div id="secoes"></div>
+  </section>
+
+  <div class="rodape">
+    <span id="status">Carregando…</span>
+    <span style="flex:1"></span>
+    <button class="btn sec peq" id="exportar">Exportar backup</button>
+    <button class="btn sec peq" id="importar" hidden>Importar backup</button>
+    <button class="btn sec peq" id="sair" hidden>Sair</button>
+    <input type="file" id="arquivo" accept="application/json,.json" hidden>
+  </div>
+</div>
+
+<div class="fundo" id="fundo">
+  <div class="modal" id="modal" role="dialog" aria-modal="true"></div>
+</div>
+
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const PRIO = { alta: "Alta", media: "Média", baixa: "Baixa" };
+  const TIPO = { funcao: "Da função", pessoal: "Pessoal" };
+
+  const guardar = {
+    get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch {} },
+    del(k) { try { localStorage.removeItem(k); } catch {} },
+  };
+
+  const estado = {
+    projetos: [],
+    config: { equipe: "WSFM", ano: 2027, pessoas: [] },
+    exigeSenha: false,
+    senha: guardar.get("projetos-senha") || "",
+    liberado: false,
+    aba: guardar.get("projetos-aba") || "gerenciar",
+    filtro: guardar.get("projetos-filtro") || "todos",
+    editando: null,
+    pessoasRascunho: null,
+  };
+
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  async function api(caminho, opcoes = {}) {
+    const headers = { "content-type": "application/json" };
+    if (estado.senha) headers["x-senha"] = estado.senha;
+    const r = await fetch(caminho, { ...opcoes, headers: { ...headers, ...(opcoes.headers || {}) } });
+    let corpo = null;
+    try { corpo = await r.json(); } catch {}
+    if (!r.ok) {
+      if (r.status === 401) { estado.liberado = false; estado.senha = ""; guardar.del("projetos-senha"); render(); }
+      throw new Error((corpo && corpo.erro) || "Falha na comunicação (" + r.status + ").");
+    }
+    return corpo;
+  }
+
+  async function carregar(silencioso) {
+    try {
+      const d = await api("/api/dados");
+      estado.projetos = d.projetos || [];
+      estado.config = d.config;
+      estado.exigeSenha = d.exigeSenha;
+      if (!estado.exigeSenha) estado.liberado = true;
+      else if (estado.senha && !estado.liberado) {
+        try { await api("/api/login", { method: "POST", body: "{}" }); estado.liberado = true; } catch {}
+      }
+      $("#status").textContent = "Atualizado às " + new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+      render();
+    } catch (e) {
+      $("#status").textContent = silencioso ? "Sem conexão — tentando de novo…" : e.message;
+    }
+  }
+
+  function filtrados() {
+    if (estado.filtro === "todos") return estado.projetos;
+    return estado.projetos.filter((p) => p.responsavel === estado.filtro);
+  }
+
+  // ---------- Render geral ----------
+  function render() {
+    const ano = estado.config.ano;
+    $("#titulo").textContent = "Projetos para " + ano;
+    document.title = "Projetos para " + ano;
+
+    document.querySelectorAll(".abas .chip").forEach((b) => b.classList.toggle("ativo", b.dataset.aba === estado.aba));
+    $("#tela-gerenciar").hidden = estado.aba !== "gerenciar";
+    $("#tela-apresentacao").hidden = estado.aba !== "apresentacao";
+
+    const pessoas = estado.config.pessoas;
+    if (estado.filtro !== "todos" && !pessoas.includes(estado.filtro)) estado.filtro = "todos";
+    $("#filtros").innerHTML = '<span class="rotulo">Mostrar:</span>' +
+      [["todos", estado.config.equipe], ...pessoas.map((p) => [p, p])]
+        .map(([v, t]) => `<button class="chip${estado.filtro === v ? " ativo" : ""}" data-filtro="${esc(v)}">${esc(t)}</button>`).join("");
+
+    $("#importar").hidden = !estado.liberado;
+    $("#sair").hidden = !(estado.exigeSenha && estado.liberado);
+
+    if (estado.aba === "gerenciar") renderGerenciar(); else renderApresentacao();
+  }
+
+  // ---------- Gerenciar ----------
+  function renderGerenciar() {
+    const travado = estado.exigeSenha && !estado.liberado;
+    $("#caixa-senha").hidden = !travado;
+    $("#area-edicao").hidden = travado;
+    $("#vazio-gerenciar").hidden = true;
+    if (travado) return;
+
+    // Opções de responsável (mantém valor de projeto antigo mesmo se a pessoa saiu da lista)
+    const sel = $("#f-responsavel");
+    const atual = sel.value;
+    const opts = [...estado.config.pessoas];
+    const editado = estado.editando && estado.projetos.find((p) => p.id === estado.editando);
+    if (editado && editado.responsavel && !opts.includes(editado.responsavel)) opts.push(editado.responsavel);
+    sel.innerHTML = opts.map((p) => `<option>${esc(p)}</option>`).join("");
+    if (opts.includes(atual)) sel.value = atual;
+    else if (estado.filtro !== "todos" && opts.includes(estado.filtro)) sel.value = estado.filtro;
+
+    $("#btn-salvar").textContent = estado.editando ? "Salvar alterações" : "Adicionar projeto";
+    $("#btn-cancelar").hidden = !estado.editando;
+
+    const lista = filtrados();
+    if (!lista.length) {
+      $("#lista").innerHTML = "";
+      $("#vazio-gerenciar").hidden = false;
+      $("#vazio-gerenciar").textContent = estado.projetos.length
+        ? "Nenhum projeto para " + estado.filtro + " ainda."
+        : "Nenhum projeto ainda. Adicione o primeiro em Gerenciar.";
+    } else {
+      let html = "";
+      for (const tipo of ["funcao", "pessoal"]) {
+        const doTipo = lista.filter((p) => p.tipo === tipo);
+        if (!doTipo.length) continue;
+        html += `<h3>${tipo === "funcao" ? "Projetos da função" : "Projetos pessoais"} <span class="msg">(${doTipo.length})</span></h3>`;
+        html += doTipo.map((p) => `
+          <div class="item p-${p.prioridade}${estado.editando === p.id ? " editando" : ""}">
+            <div class="info">
+              <div class="nome">${esc(p.nome)}</div>
+              <div class="meta">T${p.trimestre} · ${esc(p.responsavel || "Sem responsável")} · Prioridade ${PRIO[p.prioridade]}</div>
+              ${p.objetivo ? `<div class="desc">${esc(p.objetivo)}</div>` : ""}
+            </div>
+            <div class="botoes">
+              <button class="btn sec peq" data-editar="${p.id}">Editar</button>
+              <button class="btn perigo peq" data-excluir="${p.id}">Excluir</button>
+            </div>
+          </div>`).join("");
+      }
+      $("#lista").innerHTML = html;
+    }
+
+    // Configurações
+    if (!$("#config").open || estado.pessoasRascunho === null) {
+      $("#c-equipe").value = estado.config.equipe;
+      $("#c-ano").value = estado.config.ano;
+      estado.pessoasRascunho = [...estado.config.pessoas];
+    }
+    renderPessoas();
+  }
+
+  function renderPessoas() {
+    $("#c-pessoas").innerHTML = estado.pessoasRascunho.length
+      ? estado.pessoasRascunho.map((p, i) => `<span class="pessoa">${esc(p)}<button type="button" title="Remover" data-remover="${i}">×</button></span>`).join("")
+      : '<span class="msg">Nenhuma pessoa cadastrada.</span>';
+  }
+
+  function limparForm() {
+    estado.editando = null;
+    $("#f-nome").value = "";
+    $("#f-objetivo").value = "";
+    $("#f-beneficio").value = "";
+    $("#f-prioridade").value = "media";
+  }
+
+  function editar(id) {
+    const p = estado.projetos.find((x) => x.id === id);
+    if (!p) return;
+    estado.editando = id;
+    renderGerenciar();
+    $("#f-nome").value = p.nome;
+    $("#f-objetivo").value = p.objetivo || "";
+    $("#f-beneficio").value = p.beneficio || "";
+    $("#f-responsavel").value = p.responsavel;
+    $("#f-tipo").value = p.tipo;
+    $("#f-prioridade").value = p.prioridade;
+    $("#f-trimestre").value = String(p.trimestre);
+    $("#msg-form").textContent = "";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    $("#f-nome").focus();
+  }
+
+  // ---------- Apresentação ----------
+  function renderApresentacao() {
+    const lista = filtrados();
+    const altas = lista.filter((p) => p.prioridade === "alta").length;
+    $("#resumo").textContent = `${lista.length} ${lista.length === 1 ? "projeto" : "projetos"} · ${altas} de alta prioridade`;
+    const ano = estado.config.ano;
+    const ordemPrio = { alta: 0, media: 1, baixa: 2 };
+
+    $("#secoes").innerHTML = [["funcao", "Projetos da função"], ["pessoal", "Projetos pessoais"]].map(([tipo, titulo]) => {
+      const doTipo = lista.filter((p) => p.tipo === tipo);
+      const colunas = [1, 2, 3, 4].map((t) => {
+        const cards = doTipo.filter((p) => p.trimestre === t)
+          .sort((a, b) => ordemPrio[a.prioridade] - ordemPrio[b.prioridade] || a.criado - b.criado)
+          .map((p) => `<button class="card p-${p.prioridade}" data-ver="${p.id}">
+              <div class="nome">${esc(p.nome)}</div>
+              ${p.responsavel ? `<span class="tag">${esc(p.responsavel)}</span>` : ""}
+            </button>`).join("");
+        return `<div class="trimestre"><div class="tt">T${t} · ${ano}</div>${cards || '<div class="sem">—</div>'}</div>`;
+      }).join("");
+      return `<div class="secao ${tipo}">
+          <div class="secao-titulo"><h2>${titulo}</h2><div class="qtd">${doTipo.length} ${doTipo.length === 1 ? "projeto" : "projetos"}</div></div>
+          <div class="trimestres">${colunas}</div>
+        </div>`;
+    }).join("");
+  }
+
+  function abrirDetalhe(id) {
+    const p = estado.projetos.find((x) => x.id === id);
+    if (!p) return;
+    const m = $("#modal");
+    m.className = "modal p-" + p.prioridade;
+    m.innerHTML = `
+      <h2>${esc(p.nome)}</h2>
+      <div class="meta">T${p.trimestre} · ${estado.config.ano} · ${TIPO[p.tipo]} · ${esc(p.responsavel || "Sem responsável")} · Prioridade <b class="cor-${p.prioridade}">${PRIO[p.prioridade]}</b></div>
+      <h4>Objetivo</h4><p>${esc(p.objetivo) || '<span class="msg">Não informado.</span>'}</p>
+      <h4>Benefício esperado</h4><p>${esc(p.beneficio) || '<span class="msg">Não informado.</span>'}</p>
+      <div class="acoes fechar">
+        <button class="btn sec" data-fechar>Fechar</button>
+        ${estado.liberado ? `<button class="btn sec" data-ir-editar="${p.id}">Editar</button>` : ""}
+      </div>`;
+    $("#fundo").classList.add("aberto");
+  }
+  const fecharDetalhe = () => $("#fundo").classList.remove("aberto");
+
+  // ---------- Eventos ----------
+  document.addEventListener("click", async (ev) => {
+    const alvo = ev.target.closest("button");
+    if (!alvo) {
+      if (ev.target === $("#fundo")) fecharDetalhe();
+      return;
+    }
+    const d = alvo.dataset;
+
+    if (d.aba) { estado.aba = d.aba; guardar.set("projetos-aba", d.aba); fecharDetalhe(); render(); return; }
+    if (d.filtro) { estado.filtro = d.filtro; guardar.set("projetos-filtro", d.filtro); render(); return; }
+    if (d.ver) { abrirDetalhe(d.ver); return; }
+    if ("fechar" in d) { fecharDetalhe(); return; }
+    if (d.irEditar) { fecharDetalhe(); estado.aba = "gerenciar"; guardar.set("projetos-aba", "gerenciar"); render(); editar(d.irEditar); return; }
+    if (d.editar) { editar(d.editar); return; }
+    if (d.excluir) {
+      const p = estado.projetos.find((x) => x.id === d.excluir);
+      if (!p || !confirm(`Excluir o projeto "${p.nome}"?`)) return;
+      try {
+        await api("/api/projetos/" + p.id, { method: "DELETE" });
+        if (estado.editando === p.id) limparForm();
+        await carregar();
+      } catch (e) { alert(e.message); }
+      return;
+    }
+    if (d.remover !== undefined) { estado.pessoasRascunho.splice(+d.remover, 1); renderPessoas(); return; }
+  });
+
+  document.addEventListener("keydown", (ev) => { if (ev.key === "Escape") fecharDetalhe(); });
+
+  $("#form").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const dados = {
+      nome: $("#f-nome").value,
+      objetivo: $("#f-objetivo").value,
+      beneficio: $("#f-beneficio").value,
+      responsavel: $("#f-responsavel").value,
+      tipo: $("#f-tipo").value,
+      prioridade: $("#f-prioridade").value,
+      trimestre: +$("#f-trimestre").value,
+    };
+    if (!dados.nome.trim()) { $("#msg-form").textContent = "Informe o nome do projeto."; $("#msg-form").className = "msg erro"; return; }
+    const btn = $("#btn-salvar");
+    btn.disabled = true;
+    try {
+      if (estado.editando) {
+        await api("/api/projetos/" + estado.editando, { method: "PUT", body: JSON.stringify(dados) });
+        $("#msg-form").textContent = "Alterações salvas.";
+      } else {
+        await api("/api/projetos", { method: "POST", body: JSON.stringify(dados) });
+        $("#msg-form").textContent = "Projeto adicionado.";
+      }
+      $("#msg-form").className = "msg";
+      limparForm();
+      await carregar();
+      $("#f-nome").focus();
+    } catch (e) {
+      $("#msg-form").textContent = e.message; $("#msg-form").className = "msg erro";
+    } finally { btn.disabled = false; }
+  });
+
+  $("#btn-cancelar").addEventListener("click", () => { limparForm(); $("#msg-form").textContent = ""; renderGerenciar(); });
+
+  async function entrar() {
+    estado.senha = $("#senha").value;
+    try {
+      await api("/api/login", { method: "POST", body: "{}" });
+      estado.liberado = true;
+      guardar.set("projetos-senha", estado.senha);
+      $("#senha").value = ""; $("#msg-senha").textContent = "";
+      render();
+    } catch (e) { $("#msg-senha").textContent = e.message; $("#msg-senha").className = "msg erro"; }
+  }
+  $("#entrar").addEventListener("click", entrar);
+  $("#senha").addEventListener("keydown", (e) => { if (e.key === "Enter") entrar(); });
+  $("#sair").addEventListener("click", () => { estado.senha = ""; estado.liberado = false; guardar.del("projetos-senha"); limparForm(); render(); });
+
+  $("#c-add").addEventListener("click", () => {
+    const nome = $("#c-nova").value.trim();
+    if (!nome || estado.pessoasRascunho.includes(nome)) return;
+    estado.pessoasRascunho.push(nome); $("#c-nova").value = ""; renderPessoas();
+  });
+  $("#c-nova").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); $("#c-add").click(); } });
+  $("#config").addEventListener("toggle", () => { if ($("#config").open) { estado.pessoasRascunho = null; renderGerenciar(); } });
+  $("#c-salvar").addEventListener("click", async () => {
+    try {
+      await api("/api/config", { method: "PUT", body: JSON.stringify({ equipe: $("#c-equipe").value, ano: $("#c-ano").value, pessoas: estado.pessoasRascunho }) });
+      $("#msg-config").textContent = "Configurações salvas."; $("#msg-config").className = "msg";
+      estado.pessoasRascunho = null;
+      await carregar();
+    } catch (e) { $("#msg-config").textContent = e.message; $("#msg-config").className = "msg erro"; }
+  });
+
+  $("#exportar").addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify({ config: estado.config, projetos: estado.projetos }, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `projetos-${estado.config.ano}-backup.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+  $("#importar").addEventListener("click", () => $("#arquivo").click());
+  $("#arquivo").addEventListener("change", async () => {
+    const f = $("#arquivo").files[0];
+    $("#arquivo").value = "";
+    if (!f) return;
+    try {
+      const dados = JSON.parse(await f.text());
+      const lista = Array.isArray(dados) ? dados : dados.projetos;
+      if (!Array.isArray(lista)) throw new Error("Arquivo inválido.");
+      if (!confirm(`Substituir os ${estado.projetos.length} projetos atuais pelos ${lista.length} do arquivo?`)) return;
+      await api("/api/importar", { method: "POST", body: JSON.stringify({ projetos: lista }) });
+      if (dados.config) await api("/api/config", { method: "PUT", body: JSON.stringify(dados.config) });
+      await carregar();
+      alert("Backup importado.");
+    } catch (e) { alert(e.message); }
+  });
+
+  // Atualiza sozinho a cada 20 s (quando outra pessoa edita)
+  setInterval(() => { if (!document.hidden && !estado.editando) carregar(true); }, 20000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) carregar(true); });
+
+  render();
+  carregar();
+})();
+</script>
+</body>
+</html>

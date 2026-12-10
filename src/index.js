@@ -157,7 +157,8 @@ function normalizarProjeto(p) {
   const tipo = TIPOS.includes(p.tipo) ? p.tipo : "funcao";
   const prioridade = PRIORIDADES.includes(p.prioridade) ? p.prioridade : "media";
   let trimestre = parseInt(p.trimestre, 10);
-  if (!(trimestre >= 1 && trimestre <= 4)) trimestre = 1;
+  // 1 a 4 = trimestres; 0 = "Ano todo" (feito durante o ano, pode continuar)
+  if (!(trimestre >= 0 && trimestre <= 4)) trimestre = 1;
   return {
     nome,
     objetivo: texto(p.objetivo, 2000),

@@ -257,7 +257,7 @@
   .legenda span { display: inline-flex; align-items: center; gap: 6px; }
   .legenda i { width: 4px; height: 14px; border-radius: 2px; display: inline-block; }
 
-  .quadro { display: grid; grid-template-columns: 168px repeat(4, minmax(0, 1fr)); border: 1px solid var(--linha); border-radius: 14px; overflow: hidden; background: var(--sup); }
+  .quadro { display: grid; grid-template-columns: 168px repeat(4, minmax(0, 1fr)) minmax(0, 1.1fr); border: 1px solid var(--linha); border-radius: 14px; overflow: hidden; background: var(--sup); }
   .cab { padding: 14px 14px 12px; border-bottom: 1px solid var(--linha); border-left: 1px solid var(--linha); }
   .cab:first-child { border-left: 0; }
   .cab .t { font-family: var(--numeros); font-size: 26px; font-weight: 800; line-height: 1; letter-spacing: -.03em; }
@@ -269,7 +269,10 @@
   .raia .n b { color: var(--texto); }
   .celula { padding: 10px; border-left: 1px solid var(--linha); min-height: 150px; background: var(--fundo); transition: background .15s, box-shadow .15s; }
   .linha-raia + .linha-raia, .quadro > .sep { border-top: 1px solid var(--linha); }
-  .quadro > .raia:not(:nth-child(6)), .quadro > .celula:not(:nth-child(-n+10)) { border-top: 1px solid var(--linha); }
+  .quadro > .raia:not(:nth-child(7)), .quadro > .celula:not(:nth-child(-n+12)) { border-top: 1px solid var(--linha); }
+  .cab.continuo, .celula.continuo { border-left: 1px dashed var(--linha-forte); }
+  .celula.continuo { background: repeating-linear-gradient(135deg, transparent 0 10px, rgba(255, 255, 255, .012) 10px 20px), var(--fundo); }
+  .cab.continuo .t { font-family: var(--serifa); font-weight: 600; letter-spacing: 0; font-size: 22px; padding-top: 3px; }
   .celula.alvo { background: #22323f; box-shadow: inset 0 0 0 2px var(--funcao); }
   .celula.pessoal.alvo { box-shadow: inset 0 0 0 2px var(--pessoal); }
   .celula .sem { color: var(--apagado); font-size: 12.5px; padding: 6px 4px; }
@@ -348,7 +351,6 @@
   }
   @media (max-width: 820px) {
     .pagina { padding: 24px 16px 48px; }
-    .quadro { grid-template-columns: repeat(4, minmax(150px, 1fr)); overflow-x: auto; }
     .quadro { display: block; }
     .quadro .cab { display: none; }
     .celula { border-left: 0; min-height: 70px; }
@@ -421,12 +423,13 @@
           </div>
         </div>
         <div class="campo">
-          <span class="rot">Trimestre</span>
+          <span class="rot">Quando</span>
           <div class="opcoes">
             <input type="radio" name="trimestre" id="q1" value="1" checked><label for="q1">T1</label>
             <input type="radio" name="trimestre" id="q2" value="2"><label for="q2">T2</label>
             <input type="radio" name="trimestre" id="q3" value="3"><label for="q3">T3</label>
             <input type="radio" name="trimestre" id="q4" value="4"><label for="q4">T4</label>
+            <input type="radio" name="trimestre" id="q0" value="0"><label for="q0">Ano todo</label>
           </div>
         </div>
         <div class="acoes">
@@ -482,7 +485,7 @@
       </div>
     </div>
     <div class="quadro" id="quadro"></div>
-    <div class="dica">Arraste um projeto para outro trimestre. Clique nele para marcar o status.</div>
+    <div class="dica">Arraste um projeto para outro trimestre ou para Ano todo. Clique nele para marcar o status.</div>
   </section>
 
   <footer class="rodape">
@@ -503,7 +506,10 @@
   const $ = (s) => document.querySelector(s);
   const PRIO = { alta: "Alta", media: "Média", baixa: "Baixa" };
   const TIPO = { funcao: "Da função", pessoal: "Pessoal" };
-  const MESES = ["", "jan – mar", "abr – jun", "jul – set", "out – dez"];
+  const MESES = ["jan – dez", "jan – mar", "abr – jun", "jul – set", "out – dez"];
+  const COLUNAS = [1, 2, 3, 4, 0];
+  const nomeTri = (t) => (+t === 0 ? "Ano todo" : "T" + t);
+  const ordemTri = (t) => (+t === 0 ? 5 : +t);
   const ICONES = {
     concluido: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg>',
     andamento: '<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/></svg>',
@@ -737,14 +743,14 @@
       $("#lista").innerHTML = `<div class="vazio"><strong>${estado.projetos.length ? "Nada para " + esc(estado.filtro) + " ainda" : "Nenhum projeto ainda"}</strong>Preencha o formulário ao lado para adicionar o primeiro.</div>`;
     } else {
       $("#lista").innerHTML = [["funcao", "Projetos da função"], ["pessoal", "Projetos pessoais"]].map(([tipo, titulo]) => {
-        const doTipo = lista.filter((p) => p.tipo === tipo).sort((a, b) => a.trimestre - b.trimestre || a.criado - b.criado);
+        const doTipo = lista.filter((p) => p.tipo === tipo).sort((a, b) => ordemTri(a.trimestre) - ordemTri(b.trimestre) || a.criado - b.criado);
         if (!doTipo.length) return "";
         return `<div class="grupo ${tipo}"><h3>${titulo}<span class="n">${doTipo.length}</span></h3>` + doTipo.map((p) => `
           <div class="item p-${p.prioridade}${p.status === "concluido" ? " concluido" : ""}${estado.editando === p.id ? " editando" : ""}${estado.destaque === p.id ? " pulso" : ""}" data-flip="i-${p.id}">
             <div>
               <div class="nome">${esc(p.nome)}</div>
               <div class="detalhes">
-                <span class="etiqueta">T${p.trimestre}</span>
+                <span class="etiqueta">${nomeTri(p.trimestre)}</span>
                 ${p.responsavel ? `<span class="etiqueta">${avatar(p.responsavel)}${esc(p.responsavel)}</span>` : ""}
                 <span class="etiqueta"><span class="ponto c-${p.prioridade}"></span>${PRIO[p.prioridade]}</span>
               </div>
@@ -869,12 +875,14 @@
     const ano = estado.config.ano;
     const ordemPrio = { alta: 0, media: 1, baixa: 2 };
 
-    let html = '<div class="cab"></div>' + [1, 2, 3, 4].map((t) => `<div class="cab"><div class="t">T${t}</div><div class="meses">${MESES[t]} ${ano}</div></div>`).join("");
+    let html = '<div class="cab"></div>' + COLUNAS.map((t) => t === 0
+      ? `<div class="cab continuo"><div class="t">Ano todo</div><div class="meses">Durante ${ano}, pode continuar</div></div>`
+      : `<div class="cab"><div class="t">T${t}</div><div class="meses">${MESES[t]} ${ano}</div></div>`).join("");
     for (const [tipo, titulo] of [["funcao", "Projetos da função"], ["pessoal", "Projetos pessoais"]]) {
       const doTipo = lista.filter((p) => p.tipo === tipo);
       const feitos = doTipo.filter((p) => p.status === "concluido").length;
       html += `<div class="raia ${tipo}"><h2>${titulo}</h2><div class="n"><b>${doTipo.length}</b> ${doTipo.length === 1 ? "projeto" : "projetos"}${doTipo.length ? `, ${feitos} concluído${feitos === 1 ? "" : "s"}` : ""}</div></div>`;
-      for (const t of [1, 2, 3, 4]) {
+      for (const t of COLUNAS) {
         const cards = doTipo.filter((p) => p.trimestre === t)
           .sort((a, b) => (a.status === "concluido") - (b.status === "concluido") || ordemPrio[a.prioridade] - ordemPrio[b.prioridade] || a.criado - b.criado)
           .map((p) => `<button class="card p-${p.prioridade}${p.status === "concluido" ? " concluido" : ""}${estado.destaque === p.id ? " pulso" : ""}" data-ver="${p.id}" data-id="${p.id}" data-flip="c-${p.id}">
@@ -882,7 +890,7 @@
               <div class="pe">${p.responsavel ? `<span class="quem">${avatar(p.responsavel)}${esc(p.responsavel)}</span>` : ""}${selo(p.status)}</div>
               <span class="alca" aria-hidden="true">${ALCA}</span>
             </button>`).join("");
-        html += `<div class="celula ${tipo}" data-tipo="${tipo}" data-tri="${t}" data-rotulo="T${t} · ${MESES[t]}">${cards || '<div class="sem">Sem projetos</div>'}</div>`;
+        html += `<div class="celula ${tipo}${t === 0 ? " continuo" : ""}" data-tipo="${tipo}" data-tri="${t}" data-rotulo="${t === 0 ? "Ano todo, pode continuar" : "T" + t + ", " + MESES[t]}">${cards || '<div class="sem">Sem projetos</div>'}</div>`;
       }
     }
     $("#quadro").innerHTML = html;
@@ -906,7 +914,7 @@
         <span class="etiqueta"><span class="ponto c-${p.prioridade}"></span>Prioridade ${PRIO[p.prioridade].toLowerCase()}</span>
       </div>
       <div class="bloco"><h4>Status</h4>${botoesStatus(p, "status-grande")}</div>
-      <div class="bloco"><h4>Trimestre</h4><div class="mover">${[1, 2, 3, 4].map((t) => `<button data-mover="${t}" data-id="${p.id}" class="${p.trimestre === t ? "ativo" : ""}">T${t}</button>`).join("")}</div></div>
+      <div class="bloco"><h4>Quando</h4><div class="mover">${COLUNAS.map((t) => `<button data-mover="${t}" data-id="${p.id}" class="${p.trimestre === t ? "ativo" : ""}">${nomeTri(t)}</button>`).join("")}</div></div>
       <div class="bloco"><h4>Objetivo</h4><p class="${p.objetivo ? "" : "vazio-txt"}">${esc(p.objetivo) || "Não informado"}</p></div>
       <div class="bloco"><h4>Benefício esperado</h4><p class="${p.beneficio ? "" : "vazio-txt"}">${esc(p.beneficio) || "Não informado"}</p></div>
       <div class="acoes">
@@ -981,7 +989,7 @@
     const p = estado.projetos.find((x) => x.id === id);
     const tri = +alvo.dataset.tri, tipo = alvo.dataset.tipo;
     if (p && (p.trimestre !== tri || p.tipo !== tipo)) {
-      alterar(id, { trimestre: tri, tipo }, `“${p.nome}” movido para T${tri}`);
+      alterar(id, { trimestre: tri, tipo }, `“${p.nome}” movido para ${nomeTri(tri)}`);
     } else render();
   }
   quadro.addEventListener("pointerup", () => soltar(false));
@@ -1013,7 +1021,7 @@
     }
     if (d.mover) {
       const p = estado.projetos.find((x) => x.id === d.id);
-      if (p && p.trimestre !== +d.mover) alterar(p.id, { trimestre: +d.mover }, `Movido para T${d.mover}`);
+      if (p && p.trimestre !== +d.mover) alterar(p.id, { trimestre: +d.mover }, `Movido para ${nomeTri(d.mover)}`);
       return;
     }
     if (d.irEditar) { const id = d.irEditar; fecharDetalhe(); estado.aba = "gerenciar"; guardar.set("projetos-aba", "gerenciar"); render(); editar(id); return; }

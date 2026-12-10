@@ -32,6 +32,8 @@
     --concluido: #62c27f;
     --andamento: #45c3d6;
     --espera: #b394f2;
+    --cancelada: #d77b7b;
+    --adiado: #e9d8a6;
 
     --serifa: "Fraunces", Georgia, "Times New Roman", serif;
     --corpo: "Manrope", "Segoe UI", system-ui, -apple-system, sans-serif;
@@ -168,6 +170,28 @@
 
   .vazio { border: 1px dashed var(--linha-forte); border-radius: 12px; padding: 36px 24px; text-align: center; color: var(--suave); }
   .vazio strong { display: block; color: var(--texto); font-family: var(--serifa); font-size: 20px; font-weight: 600; margin-bottom: 4px; }
+
+  /* ---------- Status do ano anterior ---------- */
+  .anterior { display: grid; grid-template-columns: auto 1fr; gap: 10px 36px; align-items: center; background: var(--sup); border: 1px solid var(--linha); border-radius: 14px; padding: 18px 22px; margin-bottom: 26px; }
+  .anterior h2 { font-family: var(--serifa); font-size: 24px; font-weight: 600; margin: 0; line-height: 1.1; }
+  .anterior .total { color: var(--suave); font-size: 13px; margin-top: 4px; }
+  .anterior .numeros { display: flex; gap: 10px 32px; flex-wrap: wrap; }
+  .anterior .num { display: flex; align-items: baseline; gap: 8px; }
+  .anterior .num b { font-family: var(--serifa); font-size: 34px; font-weight: 600; line-height: 1; font-variant-numeric: lining-nums tabular-nums; }
+  .anterior .num span { color: var(--suave); font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
+  .anterior .barra { grid-column: 1 / -1; height: 10px; }
+  .b-cancelada { background: var(--cancelada); }
+  .b-adiado { background: var(--adiado); }
+  .anterior .num.concluido b { color: var(--concluido); }
+  .anterior .num.cancelada b { color: var(--cancelada); }
+  .anterior .num.andamento b { color: var(--andamento); }
+  .anterior .num.adiado b { color: var(--adiado); }
+  .config .anterior-campos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  @media (max-width: 820px) {
+    .anterior { grid-template-columns: 1fr; padding: 16px; }
+    .anterior .num b { font-size: 28px; }
+    .config .anterior-campos { grid-template-columns: 1fr 1fr; }
+  }
 
   /* ---------- Apresentação (quadro em raias) ---------- */
   .quadro-topo { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
@@ -347,7 +371,7 @@
         <div class="lista" id="lista"></div>
 
         <details class="config" id="config">
-          <summary>Configurar equipe, ano e responsáveis</summary>
+          <summary>Configurar equipe, ano, responsáveis e status do ano anterior</summary>
           <div class="corpo">
             <div class="duas">
               <div class="campo">
@@ -367,6 +391,15 @@
                 <button type="button" class="btn sec" id="c-add">Adicionar</button>
               </div>
             </div>
+            <div class="campo">
+              <span class="rot" id="c-anterior-titulo">Status 2026</span>
+              <div class="anterior-campos">
+                <div><label for="a-concluido" class="msg">Concluídos</label><input type="number" min="0" id="a-concluido"></div>
+                <div><label for="a-cancelada" class="msg">Cancelados</label><input type="number" min="0" id="a-cancelada"></div>
+                <div><label for="a-andamento" class="msg">Em andamento</label><input type="number" min="0" id="a-andamento"></div>
+                <div><label for="a-adiado" class="msg" id="a-adiado-rot">Para 2027</label><input type="number" min="0" id="a-adiado"></div>
+              </div>
+            </div>
             <div class="acoes">
               <button type="button" class="btn" id="c-salvar">Salvar configuração</button>
               <span class="msg" id="msg-config" role="status"></span>
@@ -379,6 +412,7 @@
 
   <!-- APRESENTAÇÃO -->
   <section id="tela-apresentacao" hidden>
+    <div class="anterior" id="anterior" hidden></div>
     <div class="quadro-topo">
       <div class="resumo" id="resumo"></div>
       <div class="legenda">
@@ -585,6 +619,10 @@
     if (!$("#config").open || estado.pessoasRascunho === null) {
       $("#c-equipe").value = estado.config.equipe;
       $("#c-ano").value = estado.config.ano;
+      const ant = estado.config.anterior || {};
+      for (const k of ["concluido", "cancelada", "andamento", "adiado"]) $("#a-" + k).value = ant[k] ?? 0;
+      $("#c-anterior-titulo").textContent = "Status " + (estado.config.ano - 1);
+      $("#a-adiado-rot").textContent = "Para " + estado.config.ano;
       estado.pessoasRascunho = [...estado.config.pessoas];
     }
     renderPessoas();
@@ -617,7 +655,25 @@
   }
 
   // ---------- Quadro ----------
+  const CAMPOS_ANTERIOR = ["concluido", "cancelada", "andamento", "adiado"];
+  function renderAnterior() {
+    const a = estado.config.anterior || {};
+    const ano = estado.config.ano;
+    const rot = { concluido: ["Concluído", "Concluídos"], cancelada: ["Cancelado", "Cancelados"], andamento: ["Em andamento", "Em andamento"], adiado: [`Passou para ${ano}`, `Passaram para ${ano}`] };
+    const total = CAMPOS_ANTERIOR.reduce((s, k) => s + (a[k] || 0), 0);
+    const el = $("#anterior");
+    el.hidden = !total;
+    if (!total) return;
+    el.innerHTML = `
+      <div><h2>Status ${ano - 1}</h2><div class="total">${total} ${total === 1 ? "projeto" : "projetos"} no ano</div></div>
+      <div class="numeros">${CAMPOS_ANTERIOR.map((k) => `<div class="num ${k}"><b>${a[k] || 0}</b><span>${rot[k][(a[k] || 0) === 1 ? 0 : 1]}</span></div>`).join("")}</div>
+      <div class="barra" role="img" aria-label="${CAMPOS_ANTERIOR.map((k) => (a[k] || 0) + " " + rot[k][1].toLowerCase()).join(", ")}">
+        ${CAMPOS_ANTERIOR.map((k) => `<span class="b-${k}" style="width:${(a[k] || 0) / total * 100}%"></span>`).join("")}
+      </div>`;
+  }
+
   function renderQuadro() {
+    renderAnterior();
     const lista = filtrados();
     const altas = lista.filter((p) => p.prioridade === "alta").length;
     $("#resumo").innerHTML = `<b>${lista.length}</b> ${lista.length === 1 ? "projeto" : "projetos"}, <b>${altas}</b> de alta prioridade`;
@@ -823,7 +879,10 @@
   $("#config").addEventListener("toggle", () => { if ($("#config").open) { estado.pessoasRascunho = null; renderGerenciar(); } });
   $("#c-salvar").addEventListener("click", async () => {
     try {
-      await api("/api/config", { method: "PUT", body: JSON.stringify({ equipe: $("#c-equipe").value, ano: $("#c-ano").value, pessoas: estado.pessoasRascunho }) });
+      await api("/api/config", { method: "PUT", body: JSON.stringify({
+        equipe: $("#c-equipe").value, ano: $("#c-ano").value, pessoas: estado.pessoasRascunho,
+        anterior: Object.fromEntries(["concluido", "cancelada", "andamento", "adiado"].map((k) => [k, +$("#a-" + k).value || 0])),
+      }) });
       $("#msg-config").textContent = ""; avisar("Configuração salva");
       estado.pessoasRascunho = null;
       await carregar();

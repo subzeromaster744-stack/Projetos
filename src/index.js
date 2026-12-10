@@ -4,6 +4,8 @@ const CONFIG_PADRAO = {
   equipe: "WSFM",
   ano: 2027,
   pessoas: ["Edinei", "Kevin"],
+  // Resultado do ano anterior (bloco "Status 2026")
+  anterior: { concluido: 14, cancelada: 4, andamento: 2, adiado: 2 },
 };
 
 const TIPOS = ["funcao", "pessoal"];
@@ -81,7 +83,13 @@ export class ProjetosDB extends DurableObject {
       : CONFIG_PADRAO.pessoas;
     let ano = parseInt(c.ano, 10);
     if (!(ano >= 2000 && ano <= 2100)) ano = CONFIG_PADRAO.ano;
-    const nova = { equipe: texto(c.equipe, 40) || CONFIG_PADRAO.equipe, ano, pessoas };
+    const base = c.anterior && typeof c.anterior === "object" ? c.anterior : this.config().anterior;
+    const anterior = {};
+    for (const k of Object.keys(CONFIG_PADRAO.anterior)) {
+      const n = parseInt(base[k], 10);
+      anterior[k] = n >= 0 && n <= 99999 ? n : 0;
+    }
+    const nova = { equipe: texto(c.equipe, 40) || CONFIG_PADRAO.equipe, ano, pessoas, anterior };
     this.sql.exec(
       "INSERT INTO config (chave, valor) VALUES ('geral', ?) ON CONFLICT(chave) DO UPDATE SET valor = excluded.valor",
       JSON.stringify(nova)

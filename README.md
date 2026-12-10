@@ -4,8 +4,8 @@ Site para cadastrar, gerenciar e apresentar os projetos do ano, separados por **
 
 - **Gerenciar**: adicionar, editar e excluir projetos; configurar nome da equipe, ano e lista de responsáveis.
 - **Apresentação**: quadro em raias (da função / pessoais) por trimestre (T1–T4), com a cor da borda indicando a prioridade (vermelho = alta, amarelo = média, azul = baixa).
-- **Ano todo**: coluna para projetos feitos durante o ano que podem continuar (trimestre = 0 no banco).
-- **Arrastar**: arraste um projeto para outro trimestre ou para Ano todo (no celular, pela alça ⠿ do card).
+- **Acompanhamento anual**: coluna para projetos feitos durante o ano que podem continuar (trimestre = 0 no banco).
+- **Arrastar**: arraste um projeto para outro trimestre ou para Acompanhamento anual (no celular, pela alça ⠿ do card).
 - **Status**: clique no projeto para marcar *Em andamento*, *Concluído* ou *Em espera*. O topo mostra o progresso do ano.
 - **Status 2026**: resultado do ano anterior. Clique no bloco (ou num número) para ver a lista de metas 2026 com responsável, status e prazo. A lista fica em `METAS_ANTERIOR` no `src/index.js`.
 - Sem senha: qualquer pessoa com o link pode ver, adicionar e alterar.

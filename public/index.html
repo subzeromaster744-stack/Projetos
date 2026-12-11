@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projetos para 2027</title>
 <meta name="theme-color" content="#1b2129">
+<script>
+  (() => {
+    let t = null;
+    try { t = localStorage.getItem("projetos-tema"); } catch {}
+    if (!t) t = matchMedia("(prefers-color-scheme: light)").matches ? "claro" : "escuro";
+    if (t === "claro") document.documentElement.dataset.tema = "claro";
+  })();
+</script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231b2129'/><rect x='6' y='7' width='4' height='18' rx='2' fill='%234fb89b'/><rect x='12' y='7' width='4' height='12' rx='2' fill='%23f0b43c'/><rect x='18' y='7' width='4' height='15' rx='2' fill='%237d9fe0'/><rect x='24' y='7' width='3' height='8' rx='1.5' fill='%23ef5b5b'/></svg>">
 <link rel="preload" href="/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
@@ -36,10 +44,54 @@
     --cancelada: #d77b7b;
     --adiado: #e9d8a6;
 
+    --erro: #ff8f8f;
+    --erro-borda: #5d3438;
+    --brilho: rgba(237, 241, 245, .45);
+    color-scheme: dark;
     --serifa: "Fraunces", Georgia, "Times New Roman", serif;
     --numeros: "Manrope", "Segoe UI", system-ui, sans-serif;
     --corpo: "Manrope", "Segoe UI", system-ui, -apple-system, sans-serif;
   }
+  /* ---------- Tema claro ---------- */
+  :root[data-tema="claro"] {
+    color-scheme: light;
+    --fundo: #f2f4f7;
+    --sup: #ffffff;
+    --sup-2: #eef1f5;
+    --sup-3: #e2e7ee;
+    --linha: #dce2e9;
+    --linha-forte: #c2cbd6;
+    --texto: #17202b;
+    --suave: #566476;
+    --apagado: #8794a4;
+    --claro: #17202b;
+    --funcao: #2a967a;
+    --pessoal: #4a74c4;
+    --alta: #d63c3c;
+    --media: #d6961a;
+    --baixa: #2b7bd8;
+    --concluido: #2b9a53;
+    --andamento: #158fa4;
+    --espera: #8258d4;
+    --cancelada: #c25252;
+    --adiado: #a88520;
+    --erro: #c0392b;
+    --erro-borda: #f0c4bf;
+    --brilho: rgba(23, 32, 43, .25);
+  }
+  [data-tema="claro"] .btn { color: #fff; }
+  [data-tema="claro"] .btn.sec { color: var(--texto); }
+  [data-tema="claro"] .card.concluido { background: #f6f8fa; }
+  [data-tema="claro"] .celula.alvo { background: #e4f3ee; }
+  [data-tema="claro"] .celula.continuo { background: repeating-linear-gradient(135deg, transparent 0 10px, rgba(23, 32, 43, .025) 10px 20px), var(--fundo); }
+  [data-tema="claro"] .fundo-modal { background: rgba(23, 32, 43, .3); }
+  [data-tema="claro"] .anterior, [data-tema="claro"] .quadro, [data-tema="claro"] .formulario { box-shadow: 0 1px 2px rgba(23, 32, 43, .05), 0 10px 28px rgba(23, 32, 43, .06); }
+  [data-tema="claro"] .card:hover { box-shadow: 0 8px 18px rgba(23, 32, 43, .1); }
+  [data-tema="claro"] .modal { box-shadow: 0 24px 60px rgba(23, 32, 43, .18); }
+  [data-tema="claro"] .tm-linha:nth-child(odd) { background: rgba(23, 32, 43, .015); }
+  .btn-tema { display: inline-flex; align-items: center; gap: 7px; }
+  .btn-tema svg { width: 15px; height: 15px; }
+
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
   body {
@@ -81,7 +133,7 @@
   .ano-progresso .frase b { color: var(--texto); font-weight: 700; }
   .barra { display: flex; height: 8px; border-radius: 4px; overflow: hidden; background: var(--sup-2); }
   .barra span { display: block; height: 100%; transition: width .9s var(--suave-curva); }
-  .barra span + span { box-shadow: inset 2px 0 0 rgba(27, 33, 41, .55); }
+  .barra span + span { box-shadow: inset 2px 0 0 var(--sup); }
   .barra .b-concluido { background: var(--concluido); }
   .barra .b-andamento { background: var(--andamento); }
   .barra .b-espera { background: var(--espera); }
@@ -145,7 +197,7 @@
   .btn:disabled { opacity: .6; cursor: default; }
   .btn.sec { background: transparent; color: var(--texto); border: 1px solid var(--linha-forte); }
   .msg { font-size: 13px; color: var(--suave); }
-  .msg.erro { color: #ff8f8f; }
+  .msg.erro { color: var(--erro); }
 
   .lista h3 { font-family: var(--serifa); font-size: 20px; font-weight: 600; margin: 0 0 10px; display: flex; align-items: baseline; gap: 10px; }
   .lista h3 .n { font-family: var(--corpo); font-size: 13px; color: var(--apagado); font-weight: 600; }
@@ -167,7 +219,7 @@
   .item .botoes { display: flex; gap: 4px; }
   .mini { border: 1px solid transparent; background: transparent; color: var(--suave); border-radius: 7px; padding: 4px 9px; font-size: 12.5px; font-weight: 600; }
   .mini:hover { border-color: var(--linha); color: var(--texto); }
-  .mini.perigo:hover { color: #ff8f8f; border-color: #5d3438; }
+  .mini.perigo:hover { color: var(--erro); border-color: var(--erro-borda); }
   .etiqueta { display: inline-flex; align-items: center; gap: 6px; background: var(--sup-2); border-radius: 6px; padding: 2px 8px; font-size: 12px; font-weight: 600; color: var(--suave); }
   .etiqueta .avatar { width: 18px; height: 18px; font-size: 10px; margin-left: -4px; }
 
@@ -190,7 +242,7 @@
   .pessoas-lista { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
   .pessoa { display: inline-flex; align-items: center; gap: 7px; background: var(--sup-2); border-radius: 999px; padding: 3px 4px 3px 4px; font-size: 13px; font-weight: 600; }
   .pessoa button { border: 0; background: none; color: var(--apagado); font-size: 16px; line-height: 1; padding: 0 6px; }
-  .pessoa button:hover { color: #ff8f8f; }
+  .pessoa button:hover { color: var(--erro); }
   .linha { display: flex; gap: 8px; }
   .linha input { flex: 1; }
 
@@ -286,7 +338,7 @@
   .card:hover { border-color: var(--linha-forte); transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0, 0, 0, .28); }
   .card.pulso { animation: pulso .7s var(--suave-curva); }
   .card.pulso .selo, .item.pulso .st.ativo { animation: pop .45s var(--suave-curva); }
-  @keyframes pulso { 0% { box-shadow: 0 0 0 0 rgba(237, 241, 245, .45); } 100% { box-shadow: 0 0 0 12px rgba(237, 241, 245, 0); } }
+  @keyframes pulso { 0% { box-shadow: 0 0 0 0 var(--brilho); } 100% { box-shadow: 0 0 0 12px transparent; } }
   @keyframes pop { 0% { transform: scale(.6); opacity: 0; } 60% { transform: scale(1.12); opacity: 1; } 100% { transform: none; } }
   .card .nome { font-weight: 700; font-size: 13.5px; line-height: 1.3; overflow-wrap: anywhere; }
   .card .pe { display: flex; align-items: center; gap: 6px; margin-top: 9px; flex-wrap: wrap; }
@@ -383,6 +435,7 @@
     </div>
     <div class="filtros" id="filtros"></div>
     <span class="espaco"></span>
+    <button class="btn-fantasma btn-tema" id="tema"></button>
     <button class="btn-fantasma" id="tela-cheia" hidden>Tela cheia</button>
   </div>
 
@@ -1099,6 +1152,27 @@
       await carregar();
     } catch (e) { $("#msg-config").textContent = e.message; $("#msg-config").className = "msg erro"; }
   });
+
+  // ---------- Modo claro / escuro ----------
+  const SOL = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"/></svg>';
+  const LUA = '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M13.6 10.2A6 6 0 0 1 5.8 2.4a6 6 0 1 0 7.8 7.8z"/></svg>';
+  function mostrarTema() {
+    const claro = document.documentElement.dataset.tema === "claro";
+    $("#tema").innerHTML = claro ? `${LUA}Modo escuro` : `${SOL}Modo claro`;
+    $("#tema").setAttribute("aria-label", claro ? "Mudar para o modo escuro" : "Mudar para o modo claro");
+    document.querySelector('meta[name="theme-color"]').content = claro ? "#f2f4f7" : "#1b2129";
+  }
+  $("#tema").addEventListener("click", () => {
+    const trocar = () => {
+      const claro = document.documentElement.dataset.tema !== "claro";
+      if (claro) document.documentElement.dataset.tema = "claro"; else delete document.documentElement.dataset.tema;
+      guardar.set("projetos-tema", claro ? "claro" : "escuro");
+      mostrarTema();
+    };
+    // Transição suave entre os temas onde o navegador permite
+    if (document.startViewTransition && !semMovimento.matches) document.startViewTransition(trocar); else trocar();
+  });
+  mostrarTema();
 
   $("#tela-cheia").addEventListener("click", () => {
     if (document.fullscreenElement) document.exitFullscreen();

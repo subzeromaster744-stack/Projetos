@@ -112,13 +112,13 @@
   :focus-visible { outline: 2px solid var(--claro); outline-offset: 2px; }
   [hidden] { display: none !important; }
 
-  .pagina { max-width: 1180px; margin: 0 auto; padding: 36px 32px 64px; }
+  .pagina { max-width: 1320px; margin: 0 auto; padding: 28px 32px 56px; }
 
   /* ---------- Topo ---------- */
-  .topo { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; padding-bottom: 26px; border-bottom: 1px solid var(--linha); }
+  .topo { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; padding-bottom: 20px; border-bottom: 1px solid var(--linha); }
   .marca .pre { font-family: var(--serifa); font-size: 22px; font-weight: 500; color: var(--suave); display: block; margin-bottom: -6px; }
   .marca h1 {
-    font-family: var(--numeros); font-weight: 800; font-size: clamp(76px, 11.5vw, 136px);
+    font-family: var(--numeros); font-weight: 800; font-size: clamp(60px, 7.5vw, 100px);
     line-height: .88; letter-spacing: -.055em; margin: 0 0 0 -.04em; font-variant-numeric: lining-nums tabular-nums;
     display: flex; overflow: hidden; padding-bottom: .04em;
   }
@@ -251,7 +251,7 @@
 
   /* ---------- Status do ano anterior ---------- */
   .anterior, .quadro, .formulario { box-shadow: 0 1px 0 rgba(255, 255, 255, .03) inset, 0 12px 32px rgba(0, 0, 0, .18); }
-  .anterior { display: grid; grid-template-columns: auto 1fr; gap: 10px 36px; align-items: center; background: var(--sup); border: 1px solid var(--linha); border-radius: 14px; padding: 18px 22px; margin-bottom: 26px; }
+  .anterior { display: grid; grid-template-columns: auto 1fr; gap: 10px 36px; align-items: center; background: var(--sup); border: 1px solid var(--linha); border-radius: 14px; padding: 16px 20px; margin-bottom: 20px; }
   .anterior h2 { font-family: var(--serifa); font-size: 24px; font-weight: 600; margin: 0; line-height: 1.1; }
   .ano-n { font-family: var(--numeros); font-weight: 800; letter-spacing: -.03em; }
   .anterior .total { color: var(--suave); font-size: 13px; margin-top: 4px; }
@@ -279,13 +279,13 @@
   .tm-linha .selo svg { width: 12px; height: 12px; }
   .tm-prazo { color: var(--suave); font-size: 13px; font-variant-numeric: tabular-nums; }
   .tm-vazio { padding: 24px; text-align: center; color: var(--suave); border-top: 1px solid var(--linha); }
-  @media (max-width: 720px) {
+  @media screen and (max-width: 720px) {
     .tm-cab { display: none; }
     .tm-linha { grid-template-columns: auto auto 1fr; gap: 8px 10px; }
     .tm-meta { grid-column: 1 / -1; }
     .tm-prazo { text-align: right; }
   }
-  .anterior .num b { font-family: var(--numeros); font-size: 36px; font-weight: 800; line-height: 1; letter-spacing: -.04em; font-variant-numeric: lining-nums tabular-nums; }
+  .anterior .num b { font-family: var(--numeros); font-size: 32px; font-weight: 800; line-height: 1; letter-spacing: -.04em; font-variant-numeric: lining-nums tabular-nums; }
   .anterior .num span { color: var(--suave); font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
   .anterior .barra { grid-column: 1 / -1; height: 10px; }
   .b-cancelada { background: var(--cancelada); }
@@ -295,7 +295,7 @@
   .anterior .num.andamento b { color: var(--andamento); }
   .anterior .num.adiado b { color: var(--adiado); }
   .config .anterior-campos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-  @media (max-width: 820px) {
+  @media screen and (max-width: 820px) {
     .anterior { grid-template-columns: 1fr; padding: 16px; }
     .anterior .num b { font-size: 28px; }
     .config .anterior-campos { grid-template-columns: 1fr 1fr; }
@@ -309,17 +309,17 @@
   .legenda span { display: inline-flex; align-items: center; gap: 6px; }
   .legenda i { width: 4px; height: 14px; border-radius: 2px; display: inline-block; }
 
-  .quadro { display: grid; grid-template-columns: 168px repeat(4, minmax(0, 1fr)) minmax(0, 1.1fr); border: 1px solid var(--linha); border-radius: 14px; overflow: hidden; background: var(--sup); }
-  .cab { padding: 14px 14px 12px; border-bottom: 1px solid var(--linha); border-left: 1px solid var(--linha); }
+  .quadro { display: grid; grid-template-columns: 150px repeat(4, minmax(0, 1fr)) minmax(0, 1.15fr); border: 1px solid var(--linha); border-radius: 14px; overflow: hidden; background: var(--sup); }
+  .cab { padding: 12px 12px 10px; border-bottom: 1px solid var(--linha); border-left: 1px solid var(--linha); }
   .cab:first-child { border-left: 0; }
-  .cab .t { font-family: var(--numeros); font-size: 26px; font-weight: 800; line-height: 1; letter-spacing: -.03em; }
+  .cab .t { font-family: var(--numeros); font-size: 22px; font-weight: 800; line-height: 1; letter-spacing: -.03em; }
   .cab .meses { color: var(--apagado); font-size: 12px; margin-top: 4px; }
-  .raia { padding: 16px 14px; border-left: 4px solid var(--funcao); background: var(--sup); }
+  .raia { padding: 14px 12px; border-left: 4px solid var(--funcao); background: var(--sup); }
   .raia.pessoal { border-left-color: var(--pessoal); }
-  .raia h2 { font-family: var(--serifa); font-size: 19px; font-weight: 600; line-height: 1.15; margin: 0; }
+  .raia h2 { font-family: var(--serifa); font-size: 17px; font-weight: 600; line-height: 1.15; margin: 0; }
   .raia .n { color: var(--suave); font-size: 12.5px; margin-top: 6px; }
   .raia .n b { color: var(--texto); }
-  .celula { padding: 10px; border-left: 1px solid var(--linha); min-height: 150px; background: var(--fundo); transition: background .15s, box-shadow .15s; }
+  .celula { padding: 8px; border-left: 1px solid var(--linha); min-height: 112px; background: var(--fundo); transition: background .15s, box-shadow .15s; }
   .linha-raia + .linha-raia, .quadro > .sep { border-top: 1px solid var(--linha); }
   .quadro > .raia:not(:nth-child(7)), .quadro > .celula:not(:nth-child(-n+12)) { border-top: 1px solid var(--linha); }
   .cab.continuo, .celula.continuo { border-left: 1px dashed var(--linha-forte); }
@@ -340,7 +340,7 @@
   .card.pulso .selo, .item.pulso .st.ativo { animation: pop .45s var(--suave-curva); }
   @keyframes pulso { 0% { box-shadow: 0 0 0 0 var(--brilho); } 100% { box-shadow: 0 0 0 12px transparent; } }
   @keyframes pop { 0% { transform: scale(.6); opacity: 0; } 60% { transform: scale(1.12); opacity: 1; } 100% { transform: none; } }
-  .card .nome { font-weight: 700; font-size: 13.5px; line-height: 1.3; overflow-wrap: anywhere; }
+  .card .nome { font-weight: 700; font-size: 13px; line-height: 1.3; overflow-wrap: anywhere; }
   .card .pe { display: flex; align-items: center; gap: 6px; margin-top: 9px; flex-wrap: wrap; }
   .card .quem { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--suave); font-weight: 600; }
   .card .quem .avatar { width: 20px; height: 20px; font-size: 10px; }
@@ -397,11 +397,11 @@
   /* Tela cheia da apresentação */
   body.cheia .topo .ano-progresso, body.cheia .rodape { display: none; }
 
-  @media (max-width: 960px) {
+  @media screen and (max-width: 960px) {
     .gerenciar { grid-template-columns: 1fr; }
     .formulario { position: static; }
   }
-  @media (max-width: 820px) {
+  @media screen and (max-width: 820px) {
     .pagina { padding: 24px 16px 48px; }
     .quadro { display: block; }
     .quadro .cab { display: none; }
@@ -414,6 +414,82 @@
     *, *::before, *::after { animation: none !important; transition: none !important; }
   }
   html { scroll-behavior: smooth; }
+  .so-impressao { display: none; }
+
+  /* ---------- Impressão (A4 deitado, sempre claro) ---------- */
+  @media print {
+    @page { size: A4 landscape; margin: 9mm; }
+    :root, :root[data-tema="claro"] {
+    color-scheme: light;
+    --fundo: #f2f4f7;
+    --sup: #ffffff;
+    --sup-2: #eef1f5;
+    --sup-3: #e2e7ee;
+    --linha: #dce2e9;
+    --linha-forte: #c2cbd6;
+    --texto: #17202b;
+    --suave: #566476;
+    --apagado: #8794a4;
+    --claro: #17202b;
+    --funcao: #2a967a;
+    --pessoal: #4a74c4;
+    --alta: #d63c3c;
+    --media: #d6961a;
+    --baixa: #2b7bd8;
+    --concluido: #2b9a53;
+    --andamento: #158fa4;
+    --espera: #8258d4;
+    --cancelada: #c25252;
+    --adiado: #a88520;
+    --erro: #c0392b;
+    --erro-borda: #f0c4bf;
+    --brilho: rgba(23, 32, 43, .25);
+    }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; animation: none !important; transition: none !important; box-shadow: none !important; }
+    html, body { background: #fff !important; }
+    body { font-size: 9pt; }
+    .pagina { max-width: none; padding: 0; }
+    .navegacao, .rodape, .dica, .alca, .ver-metas, .fundo-modal, .aviso, #tela-gerenciar { display: none !important; }
+    #tela-apresentacao { display: block !important; }
+    .so-impressao { display: block; color: var(--suave); font-size: 8pt; }
+
+    .topo { padding-bottom: 6px; align-items: flex-end; }
+    .marca .pre { font-size: 11pt; margin: 0; }
+    .marca h1 { font-size: 34pt; }
+    .marca p { margin-top: 2px; font-size: 8.5pt; }
+    .ano-progresso { flex: 0 0 72mm; min-width: 0; }
+    .ano-progresso .frase, .barra-legenda { font-size: 8pt; margin-bottom: 3px; }
+    .barra { height: 5px; }
+
+    .anterior { margin: 8px 0; padding: 7px 12px; gap: 4px 22px; border-radius: 8px; }
+    .anterior h2 { font-size: 13pt; }
+    .anterior .num b { font-size: 16pt; }
+    .anterior .num span { font-size: 8pt; }
+    .anterior .barra { height: 5px; }
+
+    .quadro-topo { margin-bottom: 5px; }
+    .resumo, .legenda { font-size: 8pt; }
+    .quadro { grid-template-columns: 30mm repeat(4, minmax(0, 1fr)) minmax(0, 1.15fr); border-radius: 7px; overflow: visible; }
+    .cab { padding: 5px 7px; }
+    .cab .t { font-size: 13pt; }
+    .cab.continuo .t { font-size: 10pt; }
+    .cab .meses { font-size: 7pt; margin-top: 1px; }
+    .raia { padding: 6px 7px; border-left-width: 3px; }
+    .raia h2 { font-size: 10pt; }
+    .raia .n { font-size: 7.5pt; margin-top: 2px; }
+    .celula { min-height: 0; padding: 5px; }
+    .celula .sem { font-size: 7.5pt; padding: 2px; }
+    .card { padding: 4px 6px; margin-bottom: 4px; border-radius: 5px; border-left-width: 3px; break-inside: avoid; transform: none !important; }
+    .card .nome { font-size: 8pt; line-height: 1.25; }
+    .card .pe { margin-top: 3px; gap: 4px; }
+    .card .quem { font-size: 7pt; gap: 4px; }
+    .card .quem .avatar { width: 13px; height: 13px; font-size: 6.5pt; }
+    .card .selo { font-size: 6.5pt; padding: 0 5px 0 4px; }
+    .card .selo svg { width: 8px; height: 8px; }
+    .raia, .celula, .cab { break-inside: avoid; }
+    .card.concluido { background: #f6f8fa; }
+    .celula.continuo { background: repeating-linear-gradient(135deg, transparent 0 10px, rgba(23, 32, 43, .025) 10px 20px), var(--fundo); }
+  }
 </style>
 </head>
 <body>
@@ -436,6 +512,7 @@
     <div class="filtros" id="filtros"></div>
     <span class="espaco"></span>
     <button class="btn-fantasma btn-tema" id="tema"></button>
+    <button class="btn-fantasma" id="imprimir" hidden>Imprimir</button>
     <button class="btn-fantasma" id="tela-cheia" hidden>Tela cheia</button>
   </div>
 
@@ -530,6 +607,7 @@
   <section id="tela-apresentacao" hidden>
     <div class="anterior" id="anterior" hidden></div>
     <div class="quadro-topo">
+      <div class="so-impressao" id="info-impressao"></div>
       <div class="resumo" id="resumo"></div>
       <div class="legenda">
         <span><i class="c-alta"></i>Alta</span>
@@ -590,7 +668,7 @@
   // ---------- Animações ----------
   const semMovimento = matchMedia("(prefers-reduced-motion: reduce)");
   const CURVA = "cubic-bezier(.2, .8, .2, 1)";
-  let origemVoo = null, primeiraVez = true;
+  let origemVoo = null, primeiraVez = true, imprimindo = false;
   const larguras = {}, jaContou = new Set();
 
   function capturar() {
@@ -624,6 +702,7 @@
   function animarBarras(raiz) {
     raiz.querySelectorAll("[data-barra]").forEach((sp) => {
       const k = sp.dataset.barra, alvo = sp.style.width;
+      if (imprimindo) { larguras[k] = alvo; return; }
       sp.style.width = larguras[k] ?? "0%";
       larguras[k] = alvo;
       sp.getBoundingClientRect();
@@ -633,7 +712,7 @@
   function contar(raiz) {
     raiz.querySelectorAll("[data-contar]").forEach((el) => {
       const k = el.dataset.contar, fim = +el.textContent;
-      if (jaContou.has(k) || semMovimento.matches || !fim) { jaContou.add(k); return; }
+      if (jaContou.has(k) || semMovimento.matches || imprimindo || !fim) { jaContou.add(k); return; }
       jaContou.add(k);
       const t0 = performance.now(), dur = 900;
       const passo = (t) => {
@@ -734,6 +813,7 @@
     $("#tela-gerenciar").hidden = estado.aba !== "gerenciar";
     $("#tela-apresentacao").hidden = estado.aba !== "apresentacao";
     $("#tela-cheia").hidden = estado.aba !== "apresentacao";
+    $("#imprimir").hidden = estado.aba !== "apresentacao";
 
     const pessoas = estado.config.pessoas;
     if (estado.filtro !== "todos" && !pessoas.includes(estado.filtro)) estado.filtro = "todos";
@@ -1152,6 +1232,23 @@
       await carregar();
     } catch (e) { $("#msg-config").textContent = e.message; $("#msg-config").className = "msg erro"; }
   });
+
+  // ---------- Impressão: sempre imprime o quadro, já pronto e sem animação ----------
+  let abaAntesImpressao = null;
+  addEventListener("beforeprint", () => {
+    imprimindo = true;
+    if (estado.detalhe || estado.metas) fecharDetalhe();
+    if (estado.aba !== "apresentacao") { abaAntesImpressao = estado.aba; estado.aba = "apresentacao"; }
+    render({ semFlip: true });
+    const quem = estado.filtro === "todos" ? estado.config.equipe : estado.filtro;
+    $("#info-impressao").textContent = `Mostrando: ${quem}. Impresso em ${new Date().toLocaleDateString("pt-BR")}.`;
+    document.getAnimations().forEach((a) => a.finish());
+  });
+  addEventListener("afterprint", () => {
+    imprimindo = false;
+    if (abaAntesImpressao) { estado.aba = abaAntesImpressao; abaAntesImpressao = null; render({ semFlip: true }); }
+  });
+  $("#imprimir").addEventListener("click", () => window.print());
 
   // ---------- Modo claro / escuro ----------
   const SOL = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"/></svg>';

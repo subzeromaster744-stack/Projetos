@@ -265,6 +265,7 @@
   .selo.adiado { color: var(--adiado); background: rgba(233, 216, 166, .12); }
   .modal.largo { width: min(960px, 100%); }
   .filtro-metas { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+  .sep-filtro { width: 1px; align-self: stretch; background: var(--linha); margin: 2px 4px; }
   .filtro-metas .qtd { color: var(--apagado); font-weight: 700; margin-left: 2px; }
   .filtro-metas .ativo .qtd { color: var(--suave); }
   .tabela-metas { border: 1px solid var(--linha); border-radius: 10px; overflow: hidden; }
@@ -487,6 +488,21 @@
     .card .selo { font-size: 6.5pt; padding: 0 5px 0 4px; }
     .card .selo svg { width: 8px; height: 8px; }
     .raia, .celula, .cab { break-inside: avoid; }
+
+    /* Lista de metas do ano anterior (quando a janela está aberta) */
+    @page lista { size: A4 portrait; margin: 12mm; }
+    body.imprimir-metas .pagina { display: none !important; }
+    body.imprimir-metas .fundo-modal { display: block !important; position: static; padding: 0; background: none !important; backdrop-filter: none; -webkit-backdrop-filter: none; opacity: 1; visibility: visible; }
+    body.imprimir-metas .modal { page: lista; width: auto; max-height: none; overflow: visible; border: 0; border-radius: 0; padding: 0; transform: none; }
+    body.imprimir-metas .modal h2 { font-size: 16pt; margin-bottom: 2px; }
+    body.imprimir-metas .filtro-metas, body.imprimir-metas .modal .acoes { display: none; }
+    body.imprimir-metas .modal .so-impressao { margin-bottom: 8px; }
+    body.imprimir-metas .tabela-metas { border-radius: 4px; }
+    body.imprimir-metas .tm-cab, body.imprimir-metas .tm-linha { grid-template-columns: minmax(0, 1fr) 28mm 34mm 26mm; gap: 8px; padding: 5px 8px; font-size: 8.5pt; }
+    body.imprimir-metas .tm-linha { break-inside: avoid; }
+    body.imprimir-metas .tm-linha .quem, body.imprimir-metas .tm-prazo { font-size: 8pt; }
+    body.imprimir-metas .tm-linha .avatar { width: 15px; height: 15px; font-size: 7pt; }
+    body.imprimir-metas .tm-linha .selo { font-size: 7.5pt; }
     .card.concluido { background: #f6f8fa; }
     .celula.continuo { background: repeating-linear-gradient(135deg, transparent 0 10px, rgba(23, 32, 43, .025) 10px 20px), var(--fundo); }
   }
@@ -974,12 +990,16 @@
 
   const seloAnterior = (k) => `<span class="selo ${k}">${ICONES[k] || ICONE_ANT[k]}${rotAnterior(k, 1)}</span>`;
 
-  function abrirMetas(filtro) {
+  // sel = lista de status marcados; vazia = todas as metas
+  const NAO_CONCLUIDAS = ["cancelada", "andamento", "adiado"];
+  function abrirMetas(sel) {
     estado.detalhe = null;
-    estado.metas = filtro;
+    estado.metas = sel;
     const todas = metasAnteriores();
     const c = contagemAnterior();
-    const lista = filtro === "todos" ? todas : todas.filter((m) => m.status === filtro);
+    const lista = sel.length ? todas.filter((m) => sel.includes(m.status)) : todas;
+    const naoConcl = NAO_CONCLUIDAS.every((k) => sel.includes(k)) && sel.length === NAO_CONCLUIDAS.length;
+    const descricao = sel.length ? CAMPOS_ANTERIOR.filter((k) => sel.includes(k)).map((k) => rotAnterior(k, 2)).join(", ") : "Todas";
     const m = $("#modal");
     const jaAberto = $("#fundo-modal").classList.contains("aberto");
     m.className = "modal largo";
@@ -987,9 +1007,12 @@
     m.innerHTML = `
       <h2 id="modal-titulo">${esc((estado.config.anterior || {}).titulo || "Metas " + (estado.config.ano - 1))}</h2>
       <div class="filtro-metas">
-        <button class="pilula so-texto${filtro === "todos" ? " ativo" : ""}" data-metas="todos">Todas <span class="qtd">${todas.length}</span></button>
-        ${CAMPOS_ANTERIOR.map((k) => `<button class="pilula so-texto${filtro === k ? " ativo" : ""}" data-metas="${k}"><span class="ponto" style="background:var(--${k})"></span>${rotAnterior(k, 2)} <span class="qtd">${c[k]}</span></button>`).join("")}
+        <button class="pilula so-texto${!sel.length ? " ativo" : ""}" data-metas="todos" aria-pressed="${!sel.length}">Todas <span class="qtd">${todas.length}</span></button>
+        <button class="pilula so-texto${naoConcl ? " ativo" : ""}" data-metas="nao-concluidas" aria-pressed="${naoConcl}">Não concluídas <span class="qtd">${NAO_CONCLUIDAS.reduce((n, k) => n + c[k], 0)}</span></button>
+        <span class="sep-filtro" aria-hidden="true"></span>
+        ${CAMPOS_ANTERIOR.map((k) => `<button class="pilula so-texto${sel.includes(k) ? " ativo" : ""}" data-metas="${k}" aria-pressed="${sel.includes(k)}"><span class="ponto" style="background:var(--${k})"></span>${rotAnterior(k, 2)} <span class="qtd">${c[k]}</span></button>`).join("")}
       </div>
+      <div class="so-impressao">Filtro: ${esc(descricao)}. ${lista.length} ${lista.length === 1 ? "meta" : "metas"}. Impresso em ${new Date().toLocaleDateString("pt-BR")}.</div>
       <div class="tabela-metas" role="table">
         <div class="tm-cab" role="row"><span role="columnheader">Meta</span><span role="columnheader">Responsável</span><span role="columnheader">Status</span><span role="columnheader">Prazo</span></div>
         ${lista.map((x) => `<div class="tm-linha ${x.status}" role="row">
@@ -999,7 +1022,7 @@
             <span class="tm-prazo" role="cell">${esc(x.prazo)}</span>
           </div>`).join("") || '<div class="tm-vazio">Nenhuma meta com esse status.</div>'}
       </div>
-      <div class="acoes"><button class="btn" data-fechar>Fechar</button></div>`;
+      <div class="acoes"><button class="btn sec" data-imprimir-metas>Imprimir lista</button><button class="btn" data-fechar>Fechar</button></div>`;
     $("#fundo-modal").classList.add("aberto");
     if (!jaAberto) m.querySelector("[data-fechar]").focus();
     if (!semMovimento.matches) m.querySelectorAll(".tm-linha").forEach((l, i) =>
@@ -1150,7 +1173,18 @@
     if (d.filtro) { estado.filtro = d.filtro; guardar.set("projetos-filtro", d.filtro); render(); return; }
     if (d.ver) { if (!acabouDeArrastar) abrirDetalhe(d.ver); return; }
     if ("fechar" in d) { fecharDetalhe(); return; }
-    if (d.metas) { abrirMetas(d.metas); return; }
+    if (d.metas) {
+      const noModal = !!alvo.closest(".modal");
+      let sel = noModal && Array.isArray(estado.metas) ? [...estado.metas] : [];
+      if (d.metas === "todos") sel = [];
+      else if (d.metas === "nao-concluidas") sel = [...NAO_CONCLUIDAS];
+      else if (!noModal) sel = [d.metas];
+      else sel = sel.includes(d.metas) ? sel.filter((k) => k !== d.metas) : [...sel, d.metas];
+      if (sel.length === CAMPOS_ANTERIOR.length) sel = [];
+      abrirMetas(sel);
+      return;
+    }
+    if ("imprimirMetas" in d) { window.print(); return; }
     if (d.status) {
       const p = estado.projetos.find((x) => x.id === d.id);
       if (!p) return;
@@ -1237,7 +1271,9 @@
   let abaAntesImpressao = null;
   addEventListener("beforeprint", () => {
     imprimindo = true;
-    if (estado.detalhe || estado.metas) fecharDetalhe();
+    document.getAnimations().forEach((a) => a.finish());
+    if (estado.metas) { document.body.classList.add("imprimir-metas"); return; }
+    if (estado.detalhe) fecharDetalhe();
     if (estado.aba !== "apresentacao") { abaAntesImpressao = estado.aba; estado.aba = "apresentacao"; }
     render({ semFlip: true });
     const quem = estado.filtro === "todos" ? estado.config.equipe : estado.filtro;
@@ -1246,6 +1282,7 @@
   });
   addEventListener("afterprint", () => {
     imprimindo = false;
+    document.body.classList.remove("imprimir-metas");
     if (abaAntesImpressao) { estado.aba = abaAntesImpressao; abaAntesImpressao = null; render({ semFlip: true }); }
   });
   $("#imprimir").addEventListener("click", () => window.print());
